@@ -20,7 +20,7 @@ export default function BlogCard({ item }) {
   return (
     <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#EBE4D5] bg-white shadow-xs transition-shadow duration-300 hover:shadow-md">
       {/* Article Image */}
-      <Link
+      <Link 
         href={`/blog/${slug}`}
         className="relative block h-47.5 shrink-0 overflow-hidden sm:h-52.5 xl:h-58.75"
         aria-label={`Read ${title}`}

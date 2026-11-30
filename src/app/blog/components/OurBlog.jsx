@@ -2,14 +2,13 @@
 import BlogCard from "@/components/BlogCard";
 import { blogCardData } from "@/data/ui/blog";
 import Link from "next/link";
-import Image from "next/image";
 import React from "react";
 
 export default function OurBlog() {
   return (
     <section
       id="latest-articles"
-      className="relative overflow-hidden bg-[#FCFCFC] pb-10 md:pb-12"
+      className="relative overflow-hidden bg-[#F6F6F6] pb-10 md:pb-12"
     >
       <div className="relative z-10 mx-auto max-w-430 px-5 sm:px-8 lg:px-10">
         {/* Section Heading */}

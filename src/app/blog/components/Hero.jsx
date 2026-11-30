@@ -78,7 +78,7 @@ export default function Hero() {
               <div className="pt-5">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-[#7C7C7E] sm:text-sm">
                   <FiClock
-                    className="shrink-0 text-[#D5C9A6]"
+                    className="shrink-0 text-primary"
                     aria-hidden="true"
                   />
                   <span>5 Min Read</span>

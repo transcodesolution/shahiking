@@ -85,7 +85,7 @@ export default function ExportRelatedProducts({
             <Link
               key={item.slug}
               href={`/export/products/${item.slug}`}
-              className="group flex flex-col bg-white rounded-[18px] overflow-hidden transition-all duration-300 hover:shadow-lg border border-[#C0C0C0] hover:border-primary"
+              className="group flex h-full flex-col bg-white rounded-[18px] overflow-hidden transition-all duration-300 hover:shadow-lg border border-[#C0C0C0] hover:border-primary"
             >
               {/* Product Image */}
               <div
@@ -103,18 +103,18 @@ export default function ExportRelatedProducts({
               </div>
 
               {/* Product Content */}
-              <div className="p-5 flex flex-col grow justify-between bg-[#F6F6F6]">
+              <div className="p-5 flex flex-1 flex-col justify-between bg-[#F6F6F6]">
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-[#0E0E0E] tracking-tight group-hover:text-primary transition-colors">
                     {item.name}
                   </h3>
 
-                  <p className="text-base text-[#7C7C7E] leading-5 mt-1.5 line-clamp-2">
+                  <p className="text-base text-[#7C7C7E] leading-5 line-clamp-3">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="pt-4 flex items-center">
+                <div className="pt-2 flex items-center">
                   <span className="inline-flex items-center gap-2 text-xl text-primary font-semibold group-hover:gap-3 transition-all">
                     View Details
 

@@ -32,10 +32,15 @@ export default function ContactInformation() {
             <GrLocation className="text-[22px] text-black transition-colors group-hover:text-white" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[16px] font-medium text-[#0E0E0E]">Location</span>
+            <span className="block text-[16px] font-medium text-[#0E0E0E]">Mota Varachha Office</span>
             <span className="block wrap-break-word text-[16px] leading-5 text-[#7C7C7C]">
               Ambika Pinnacle, 301, beside Lajamni Chowk, Mota Varachha,
               Surat, Gujarat 394101
+            </span>
+            <span className="mt-3 block text-[16px] font-medium text-[#0E0E0E]">Vesu Office</span>
+            <span className="block wrap-break-word text-[16px] leading-5 text-[#7C7C7C]">
+              256, Rajhans Blue Cloud, VIP Road, opposite Vijay Sales, beside
+              VIP High Street, Vesu, Surat, Gujarat 395007
             </span>
           </span>
         </div>

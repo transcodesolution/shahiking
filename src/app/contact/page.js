@@ -79,6 +79,29 @@ export default function page() {
       },
 
       {
+        "@type": "LocalBusiness",
+        "@id": "https://shahiking.in/#localbusiness-vesu",
+        name: "Shahiking - Vesu Office",
+        image:
+          "https://shahiking.in/_next/image?url=%2FImage%2Flogo.webp&w=256&q=75",
+        url: "https://shahiking.in/",
+        telephone: "+91-7435917404",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            "256, Rajhans Blue Cloud, VIP Road, opposite Vijay Sales, beside VIP High Street, Vesu",
+          addressLocality: "Surat",
+          addressRegion: "Gujarat",
+          postalCode: "395007",
+          addressCountry: "IN",
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "India",
+        },
+      },
+
+      {
         "@type": "WebSite",
         "@id": "https://shahiking.in/#website",
         url: "https://shahiking.in/",

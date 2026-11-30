@@ -134,7 +134,7 @@ export default function page() {
       <Hero />
       <OurRecipe />
       <Testimonials bg="bg-white" />
-      <GetInTouch />
+      {/* <GetInTouch /> */}
     </React.Fragment>
   );
 }

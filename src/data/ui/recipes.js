@@ -52,11 +52,15 @@ export const recipeData = [
 export const recipeCardData = [
   {
     id: 1,
+    img: "/Image/recipe/pizza-card.webp",
     name: "High-Protein Makhana (Foxnuts) Pizza Wreath",
     slug: "high-protein-makhana-pizza-wreath",
-    img: "/Image/recipe/recipe_img1.webp",
-    details:
-      "A delicious, high-protein plant-based pizza wreath made using Shahiking Flavored Makhana(Foxnuts) and Superfood ingredients.",
+    category: "Healthy Recipes",
+    title: "High-Protein Makhana Pizza Wreath",
+    description:
+      "A crisp, savory pizza wreath topped with makhana (foxnuts), fresh vegetables, and herbs for a wholesome snack to share.",
+    time: 45,
+    date: "May 01, 2026",
   },
 ];
 
@@ -70,11 +74,49 @@ export const recipeDetailsData = [
         video: "/Video/makhana_pizza.mp4",
         title: "High-Protein",
         title_1: "Makhana (Foxnuts) Pizza Wreath",
-        time: 40,
+        time: 45,
         details:
-        "A delicious, high-protein plant-based pizza wreath made using Shahiking Flavored Makhana(Foxnuts) and Superfood ingredients.",
-      }
-    ]
+          "A crisp, savory pizza wreath topped with makhana (foxnuts), fresh vegetables, and herbs for a wholesome snack to share.",
+      },
+    ],
+  },
+];
+
+export const recipeFaqData = [
+  {
+    id: 1,
+    question: "What type of recipes can i find on shahiking?",
+    answer:
+      "Explore a variety of healthy snacks , meals , and delicious recipes made with makhana , tofu and spices.",
+  },
+  {
+    id: 2,
+    question: "Are Shahiking recipes easy to make at home?",
+    answer:
+      "Yes , our recipes are designed to be simple and easy to follow , with step-by-step instructions and accessible ingredients.",
+  },
+  {
+    id: 3,
+    question: "Can I Use Shahiking products in everyday cooking?",
+    answer:
+      "Yes , Shahiking makhana , tofu and spices can be used in a variety of everyday recipes and meals",
+  },
+  {
+    id: 4,
+    question: "Can i customize the ingredients in a recipe?",
+    answer:
+      "Yes, you can adjust ingredients, spices, and seasonings according to your taste and preferences.",
+  },
+  {
+    id: 5,
+    question: "How should i store makhana to keep it fresh and crunchy?",
+    answer:
+      "Store makhana in air-tight containers in a cool, dry place to maintain its freshness and crunchiness.",
+  },
+  {
+    id: 6,
+    question: "Which spices can i use to enhance the flavor of my recipes?",
+    answer: "You can use diffrent spices and seasonings depending on the recipe and your preferred taste. Experiment with various combinations to discover new flavors."
   }
 ];
 
@@ -152,8 +194,7 @@ export const recipeMetadata= [
       "High Protein Makhana (Foxnuts) Pizza Recipe | Healthy Snack",
     metaDescription:
       "Make a high-protein makhana(foxnuts) pizza wreath with healthy vegan ingredients, superfoods & crispy fox nuts for nutritious guilt-free snacking.",
-    image:
-      "https://shahiking.in/recipe/makhana-pizza-wreath.jpg",
+    image: "https://shahiking.in/Image/recipe/pizza-card.webp",
     name: "High-Protein Makhana Pizza Wreath",
     description:
       "A delicious high-protein makhana(foxnuts) pizza wreath made with healthy vegan ingredients.",
