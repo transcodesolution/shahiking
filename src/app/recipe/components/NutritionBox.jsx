@@ -2,42 +2,45 @@
 
 import { recipeNutritionData } from "@/data/ui/recipes";
 import { useParams } from "next/navigation";
-import React, { useState } from "react";
+import React from "react";
 
-export default function NutritionBox() {
+export default function NutritionBox({ recipeSlug }) {
   const params = useParams();
-  const id = params?.id;
+  const id = recipeSlug || params?.id || params?.slug;
 
-  const product = recipeNutritionData.find((p) => p.slug === id);
+  const product =
+    recipeNutritionData.find(
+      (p) => p.slug?.toLowerCase() === id?.toLowerCase()
+    ) || recipeNutritionData[0];
+
   return (
-    <div className="mt-4">
-      <button className="display-heading text-primary font-heading font-semibold mb-3 flex justify-between items-center text-start w-full cursor-pointer">
-        Nutritional Information Box
-      </button>
+    <div className="rounded-3xl border border-[#EBE4D5] bg-[#F7F4EB] p-5 shadow-xs sm:p-6">
+      <div className="border-b border-[#E3DCC4] pb-4">
+        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+          PER SERVING ESTIMATE
+        </span>
+        <h2 className="mt-1 font-heading text-2xl font-bold text-primary">
+          Nutrition Information
+        </h2>
+      </div>
 
-      <div className="w-full bg-[#FCFCFC] rounded-[30px] border border-accent p-5 max-w-160 mt-5">
-        {/* Header */}
-        <div className="flex justify-between px-12 md:px-22 py-3 font-semibold text-black font-heading text-[18px] lg:text-[20px] xl:text-[24px]">
-          <span className="w-35 text-start">Nutrient</span>
-          <span className="w-20 text-start">Value</span>
-        </div>
-
-        {/* Rows */}
-        <div className="">
-          {product?.nutrition?.length > 0 &&
+      <div className="mt-2">
+        {product?.nutrition?.length > 0 &&
           product.nutrition.map((item, index) => (
             <div
-              key={index}
-              className={`flex justify-between items-center mx-auto rounded-full px-12 md:px-22 py-3 body-sm 
-                ${index % 2 === 0 ? "bg-secondary" : "bg-[#FCFCFC]"}
-              `}
+              key={`${item.name}-${index}`}
+              className="flex items-center justify-between border-b border-[#E3DCC4] py-3 text-[15px] last:border-b-0"
             >
-              <span className="text-black text-start">{item.name}</span>
-              <span className="text-black w-20 text-start">{item.value}</span>
+              <span className="text-[#333333]">{item.name}</span>
+              <span className="font-semibold text-[#0E0E0E]">{item.value}</span>
             </div>
           ))}
-        </div>
       </div>
+
+      <p className="mt-3 text-xs leading-relaxed text-[#7C7C7E]">
+        Values are approximate and may vary slightly based on ingredient brands
+        and portion sizes.
+      </p>
     </div>
   );
 }

@@ -1,32 +1,53 @@
 "use client";
+
 import { recipePreparationsData } from "@/data/ui/recipes";
 import { useParams } from "next/navigation";
 import React from "react";
 
-export default function Preparations() {
+export default function Preparations({ recipeSlug }) {
   const params = useParams();
-  const id = params?.id;
+  const id = recipeSlug || params?.id || params?.slug;
 
-  const product = recipePreparationsData.find((p) => p.slug === id);
+  const product =
+    recipePreparationsData.find(
+      (p) => p.slug?.toLowerCase() === id?.toLowerCase()
+    ) || recipePreparationsData[0];
+
   return (
-    <div className="border-t border-[#AEAEAE]">
-      <div className="shadow-brand">
-        <h1 className="text-[20px] md:text-[24px] xl:text-[28px] text-black font-semibold font-heading py-2">
-          Preparation Steps
-        </h1>
+    <section aria-labelledby="preparation-steps-heading" className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EBE4D5] pb-4">
+        <h2
+          id="preparation-steps-heading"
+          className="font-heading text-2xl font-bold text-primary sm:text-[28px] md:text-[32px]"
+        >
+          Cooking Instructions
+        </h2>
+        <span className="rounded-full border border-[#E3DCC4] bg-white px-4 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+          {product?.preparation?.length || 0} STEPS
+        </span>
       </div>
-      <div>
+
+      <ol className="space-y-4">
         {product?.preparation?.length > 0 &&
           product.preparation.map((item, index) => (
-          <div key={index}>
-            <div className="flex items-start gap-1 mb-2 w-full">
-              <p className="body-md text-black font-medium">{item.title}</p>
-              <span>:</span>
-              <p className="body-md">{item.details}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+            <li
+              key={`${item.title}-${index}`}
+              className="mt-3 flex items-start gap-4 rounded-[20px] border border-[#EBE4D5] bg-white p-5 shadow-xs transition-colors duration-200 sm:gap-5 sm:p-6"
+            >
+              <span className="font-heading text-2xl font-semibold leading-none text-[#C4A864] sm:text-[28px]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-heading text-lg font-bold text-primary sm:text-[20px]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-[15px] leading-[1.7] text-[#333333] sm:text-[16px]">
+                  {item.details}
+                </p>
+              </div>
+            </li>
+          ))}
+      </ol>
+    </section>
   );
 }
