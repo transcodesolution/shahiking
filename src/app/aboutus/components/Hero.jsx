@@ -17,7 +17,7 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="container mx-auto px-5 py-30 sm:px-8 lg:px-12">
+      <div className="page-container py-30">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
 
           {/* Left Content */}

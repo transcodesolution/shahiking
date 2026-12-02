@@ -56,7 +56,7 @@ export default function SearchBar({ className = "", onSearch }) {
     <div ref={wrapperRef} className={`relative ${className}`}>
       <form
         onSubmit={handleSearch}
-        className="bg-secondary rounded-2xl flex justify-between items-center w-full lg:max-w-46 xl:max-w-62 border border-gray-300  transition-all shadow-sm px-2"
+        className="bg-secondary rounded-2xl flex justify-between items-center w-full lg:max-w-42 xl:max-w-48 2xl:max-w-62 border border-gray-300  transition-all shadow-sm px-2"
       >
         <input
           type="text"

@@ -6,8 +6,8 @@ import { FiCheckCircle, FiClock, FiGlobe } from "react-icons/fi";
 
 export default function Hero() {
   return (
-    <main className="relative z-0 bg-[#FCFCFC] px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <main className="relative z-0 bg-[#FCFCFC] pb-16 pt-28 lg:pb-20 lg:pt-32">
+      <div className="page-container">
         <header className="mb-10 text-center md:mb-14">
           <h1 className="font-heading text-[40px] font-semibold leading-tight text-primary md:text-[48px] xl:text-[64px]">
             Contact Us

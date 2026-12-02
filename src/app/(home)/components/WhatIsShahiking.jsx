@@ -13,15 +13,15 @@ export default function WhatIsShahiking() {
         className="absolute right-0 top-0 h-full object-contain z-10"
       />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="block lg:flex justify-center items-center py-8 gap-12 lg:gap-20 xl:gap-37.5">
-          <div className="mb-5 lg:mb-0">
+      <div className="page-container">
+        <div className="flex flex-col lg:flex-row justify-center items-center py-8 gap-10 lg:gap-14 xl:gap-20 2xl:gap-37.5">
+          <div className="mb-5 lg:mb-0 w-full lg:w-1/2 flex justify-center">
             <Image
               src="/Image/homepage/whatis_bg.webp"
               alt="what is main bg"
               width={924}
               height={616}
-              className="h-full md:h-100 lg:h-154 object-contain"
+              className="w-full h-auto md:h-100 lg:h-154 object-contain"
             />
           </div>
           <div className="max-w-full lg:max-w-115 xl:max-w-145 text-left relative z-50">

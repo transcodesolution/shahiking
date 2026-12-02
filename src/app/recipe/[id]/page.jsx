@@ -85,7 +85,7 @@ export default async function Page({ params }) {
 
       {/* Top Hero Band: Breadcrumb + Medium Media + Summary */}
       <section className="bg-[#F6F6F6] pt-28 pb-12 sm:pt-32 lg:pt-32 lg:pb-16">
-        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="page-container">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-6 sm:mb-8">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#7C7C7E] sm:text-base">
@@ -131,7 +131,7 @@ export default async function Page({ params }) {
         id="recipe-workspace"
         className="scroll-mt-24 bg-[#FCFCFC] py-12 lg:py-16"
       >
-        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="page-container">
           <div className="flex flex-col items-start gap-8 lg:flex-row lg:gap-12">
             <aside className="w-full shrink-0 space-y-6 lg:sticky lg:top-28 lg:w-[320px]">
               <Ingredients recipeSlug={recipe.slug} />

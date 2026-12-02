@@ -3,7 +3,7 @@ import React from 'react'
 export default function Faq() {
   return (
     <section className="relative isolate overflow-hidden py-12 md:py-25">
-      <div className="mx-auto max-w-340 px-4 sm:px-6 lg:px-10">
+      <div className="page-container">
         <div className="flex flex-col la:flex-row gap-8 lg:gap-12">
             <div className="w-full lg:sticky la:top-24 lg:w-1/3 lg:shrink-0">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border-[#E3DCC4] bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary sm:text-base">

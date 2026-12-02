@@ -21,7 +21,7 @@ export default function Testimonial() {
 
   return (
     <div className="py-10 md:py-16 overflow-hidden">
-      <div className="container mx-auto px-4 text-center">
+      <div className="page-container text-center">
         <h5 className="body-sm bg-primary text-white rounded-full px-4 py-1 inline-block">
           Testimonials
         </h5>

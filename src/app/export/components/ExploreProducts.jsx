@@ -67,7 +67,7 @@ export default function ExploreProducts() {
           }
         }
       `}</style>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div>
           <h1 className="display-heading text-primary font-bold text-center mb-3">
             <span className="text-black">Explore</span> Products

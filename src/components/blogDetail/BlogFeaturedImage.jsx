@@ -12,7 +12,7 @@ export default function BlogFeaturedImage({ item }) {
 
   return (
     <section className="bg-[#FCFCFC] pb-10 sm:pb-14 md:pb-16 lg:pb-20">
-      <div className="mx-auto max-w-430 px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="page-container">
         <div className="relative overflow-hidden rounded-[20px] sm:rounded-[28px] md:rounded-[36px] lg:rounded-[40px] shadow-sm">
           <Image
             src={imageSrc}

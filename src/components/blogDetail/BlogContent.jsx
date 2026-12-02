@@ -49,7 +49,7 @@ export default function BlogContent() {
 
   return (
     <section className="bg-[#FCFCFC] pb-16 pt-2 lg:pb-24">
-      <div className="mx-auto max-w-430 px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="page-container">
         <div className="flex flex-col items-start gap-8 lg:flex-row lg:gap-12 xl:gap-18">
           {/* ================= LEFT STICKY SIDEBAR (~320px) ================= */}
           <aside className="w-full shrink-0 space-y-6 lg:sticky lg:top-28 lg:w-[320px] xl:w-81.25">

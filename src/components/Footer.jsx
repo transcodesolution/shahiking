@@ -47,8 +47,8 @@ export default function Footer() {
   };
 
   return (
-    <div className="bg-primary px-5 py-15 md:px-10 xl:px-25">
-      <div className="mx-auto w-full max-w-360">
+    <div className="bg-primary py-15">
+      <div className="page-container">
         <div className="bg-[#FCFCFC] relative rounded-2xl md:rounded-[30px] overflow-hidden">
           <Image
             src="/Image/footer_bg.webp"

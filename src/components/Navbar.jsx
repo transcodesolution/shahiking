@@ -266,7 +266,7 @@ export default function Navbar() {
 
   // Navigation styles
   const navClass = (path) =>
-    `body-sm font-medium py-[8px] px-[12px] xl:px-[16px]
+    `body-sm font-medium py-[8px] px-[10px] xl:px-[12px] 2xl:px-[16px]
     transition-all duration-300 ${
       isActive(path)
         ? "bg-primary text-secondary rounded-2xl"
@@ -293,10 +293,10 @@ export default function Navbar() {
             : "py-4"
         }`}
       >
+      <div className="page-container">
       <div
-        className={`container mx-auto px-4 sm:px-6 lg:px-8
-        flex items-center justify-between transition-all duration-500 ${
-          scrolled ? "py-2" : "bg-white rounded-full py-2"
+        className={`flex items-center justify-between transition-all duration-500 ${
+          scrolled ? "py-2" : "bg-white rounded-full px-4 sm:px-6 py-2"
         }`}
       >
         {/* LOGO */}
@@ -316,7 +316,7 @@ export default function Navbar() {
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-3">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-3">
           {/* HOME */}
           <Link href={homeHref} className={navClass(homeHref)}>
             Home
@@ -468,11 +468,12 @@ export default function Navbar() {
           {menuOpen ? <HiX /> : <HiMenu />}
         </button>
       </div>
+      </div>
 
       {/* MOBILE NAVIGATION */}
       <div
         className={`
-          lg:hidden fixed top-20 left-0 w-full px-4
+          lg:hidden fixed top-20 left-0 w-full
           transition-all duration-300
           ${
             menuOpen
@@ -481,6 +482,7 @@ export default function Navbar() {
           }
         `}
       >
+        <div className="page-container">
         <div
           className="
             bg-primary/95 backdrop-blur-xl
@@ -648,6 +650,7 @@ export default function Navbar() {
               </Link>
             </div>
           </nav>
+        </div>
         </div>
       </div>
       </header>

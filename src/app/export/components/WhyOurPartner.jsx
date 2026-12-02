@@ -19,7 +19,7 @@ export default function WhyOurPartner() {
         className="opacity-30" 
         />
       </div>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div className="relative z-10">
           <h1 className="text-secondary display-heading font-semibold text-center">
             Why Partner With Shahiking Foods?

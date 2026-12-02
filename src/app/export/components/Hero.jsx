@@ -70,7 +70,7 @@ export default function Hero() {
 
               {/* First Slide Content */}
               {slide.showContent && (
-                <div className="container relative z-10 mx-auto flex h-full min-h-130 items-center px-5 pb-12 pt-16 sm:px-8 md:min-h-162.5 md:px-8 md:pb-12 md:pt-20 lg:px-12">
+                <div className="page-container relative z-10 flex h-full min-h-130 items-center pb-12 pt-16 md:min-h-162.5 md:pb-12 md:pt-20">
                   <div className="w-full max-w-3xl">
                     <p className="text-base font-medium text-black sm:text-xl lg:text-[30px]">
                       PREMIUM SPICE EXPORTS
@@ -100,7 +100,7 @@ export default function Hero() {
 
               {/* Second Slide Title */}
               {!slide.showContent && (
-                <div className="absolute inset-x-0 top-[40%] z-10 flex justify-center px-4 sm:top-[15%] md:top-[25%] md:px-8">
+                <div className="page-container absolute inset-x-0 top-[40%] z-10 flex justify-center sm:top-[15%] md:top-[25%]">
                   <h2 className="font-heading text-center text-[40px] font-bold uppercase leading-[1.15] text-black lg:text-[50px] xl:text-[80px]">
                     From <span className="text-primary">India</span> To
                     <span className="block"> 
@@ -119,7 +119,7 @@ export default function Hero() {
         type="button"
         aria-label="Previous banner"
         onClick={() => swiperRef.current?.slidePrev()}
-        className="absolute left-[6%] top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-full border border-secondary bg-[#D9D9D933] p-2.5 shadow-sm backdrop-blur-sm transition hover:border-primary hover:bg-primary hover:text-secondary xl:block md:p-3"
+        className="absolute left-6 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-full border border-secondary bg-[#D9D9D933] p-2.5 shadow-sm backdrop-blur-sm transition hover:border-primary hover:bg-primary hover:text-secondary xl:block md:p-3"
 
       >
         <IoIosArrowBack className="text-xl" />
@@ -130,7 +130,7 @@ export default function Hero() {
         type="button"
         aria-label="Next banner"
         onClick={() => swiperRef.current?.slideNext()}
-        className="absolute right-[6%] top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-full border border-secondary bg-[#D9D9D933] p-2.5 shadow-sm backdrop-blur-sm transition hover:border-primary hover:bg-primary hover:text-secondary xl:block md:p-3"
+        className="absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-full border border-secondary bg-[#D9D9D933] p-2.5 shadow-sm backdrop-blur-sm transition hover:border-primary hover:bg-primary hover:text-secondary xl:block md:p-3"
 
       >
         <IoIosArrowForward className="text-xl" />

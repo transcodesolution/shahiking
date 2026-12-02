@@ -112,7 +112,7 @@ export default function RecipeVideoDetails({ recipeSlug }) {
       </p>
 
       {/* Quick Facts Grid */}
-      <div className="mt-6 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-3">
         {quickFacts.map((fact) => (
           <div
             key={fact.label}

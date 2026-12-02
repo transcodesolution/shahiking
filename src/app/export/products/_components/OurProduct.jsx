@@ -57,7 +57,7 @@ export default function OurProduct() {
   return (
     <>
     <section className="bg-[#F6F6F6]">
-      <div className="mx-auto max-w-475.5 px-4 py-4 sm:px-6 lg:px-[5.25%] lg:py-5">
+      <div className="page-container py-4 lg:py-5">
         <div className="flex flex-col gap-5 lg:flex-row lg:gap-[3.4%]">
           <aside className="w-full shrink-0 lg:w-[27%]">
             <FilterSidebar onClear={clearFilters} isChecked={isChecked} setIsChecked={updateFilter(setIsChecked)} isStock={isStock} setIsStock={updateFilter(setIsStock)}
@@ -112,12 +112,14 @@ export default function OurProduct() {
         </div>
       </div>
     </section>
-    <section className="bg-white px-4 py-10 sm:px-6 md:py-14">
-        <div className="mx-auto max-w-257.5">
-          <Link href="/export" aria-label="Explore ShahiKing spices and export products" className="block overflow-hidden rounded-2xl">
-            <Image src="/Image/product/export/bringing-natures-finest-export-banner.webp" alt="Bringing nature's finest spices to the world" width={2048} height={610}
-              sizes="(max-width: 768px) 100vw, 1030px" className="h-auto w-full" />
-          </Link>
+    <section className="bg-white py-10 md:py-14">
+        <div className="page-container">
+          <div className="mx-auto max-w-257.5">
+            <Link href="/export" aria-label="Explore ShahiKing spices and export products" className="block overflow-hidden rounded-2xl">
+              <Image src="/Image/product/export/bringing-natures-finest-export-banner.webp" alt="Bringing nature's finest spices to the world" width={2048} height={610}
+                sizes="(max-width: 768px) 100vw, 1030px" className="h-auto w-full" />
+            </Link>
+          </div>
         </div>
     </section>
     </>

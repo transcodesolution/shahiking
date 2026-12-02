@@ -35,7 +35,7 @@ export default function WhyChooseUs() {
         height={250.8}
         className="hidden xl:block absolute top-43 right-56"
       />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div className="py-8 md:py-15 relative z-10">
           <div className="mb-6">
             <h1 className="display-heading text-primary font-semibold text-center mb-4">

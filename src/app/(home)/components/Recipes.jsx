@@ -41,7 +41,7 @@ export default function Recipes() {
 
   return (
     <div className="bg-secondary py-8 md:py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         {/* Heading */}
         <div className="text-center">
           <h2 className="display-heading font-semibold text-primary">

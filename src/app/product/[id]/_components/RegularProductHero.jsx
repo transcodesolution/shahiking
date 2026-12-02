@@ -218,7 +218,7 @@ export default function RegularProductHero({
 
   return (
     <div className="overflow-hidden bg-[#F6F6F6] pt-4 sm:pt-5 lg:pt-6 pb-8 sm:pb-12">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+      <div className="page-container">
         <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10">
           <ol className="flex flex-wrap items-center text-xs sm:text-base gap-2">
             <li>
@@ -247,7 +247,7 @@ export default function RegularProductHero({
         </nav>
 
         {/* Section Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,420px)_1fr] xl:grid-cols-[minmax(0,500px)_1fr] 2xl:grid-cols-[minmax(0,540px)_1fr] gap-8 lg:gap-10 xl:gap-12 2xl:gap-14 items-start">
           {/* Left Column: Image Gallery */}
           <div className="flex flex-col items-center lg:items-start w-full">
             {/* Main Preview Container */}

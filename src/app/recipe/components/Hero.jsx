@@ -16,7 +16,7 @@ const categories = [
 export default function Hero() {
   return (
     <section className="overflow-hidden bg-[#F6F6F6]">
-      <div className="mx-auto max-w-340 px-5 py-18 sm:px-8 sm:py-20 lg:px-10 lg:py-24 xl:py-28">
+      <div className="page-container py-18 sm:py-20 lg:py-24 xl:py-28">
         <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-10 xl:gap-14 py-8">
           {/* Left: Editorial Introduction */}
           <div className="flex w-full min-w-0 flex-col items-start gap-3 lg:flex-1">

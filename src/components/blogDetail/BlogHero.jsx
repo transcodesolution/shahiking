@@ -18,7 +18,7 @@ export default function BlogHero({ item }) {
 
   return (
     <section className="bg-[#FCFCFC] pt-28 pb-8 sm:pt-32 sm:pb-10 md:pt-36 md:pb-12 lg:pt-40 lg:pb-14">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-310">
+      <div className="page-container">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"

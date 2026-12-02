@@ -32,7 +32,7 @@ export default function GlobalMarkets() {
   ];
   return (
     <div className="bg-secondary py-6 md:py-8">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div className="py-4">
           <h1 className="display-heading text-primary font-bold text-center mb-2">
             Global Markets We Serve

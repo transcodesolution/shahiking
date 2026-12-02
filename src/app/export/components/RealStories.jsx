@@ -50,7 +50,7 @@ export default function RealStories() {
 
   return (
     <div className="bg-secondary py-12">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div>
           <h1 className="display-heading font-semibold text-center text-primary">
             <span className="text-black">Real</span> Stories,{" "}

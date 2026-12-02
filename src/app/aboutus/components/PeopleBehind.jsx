@@ -55,7 +55,7 @@ const team = [
 export default function PeopleBehind() {
   return (
     <section className="bg-[#FCFCFC] py-12 sm:py-16 lg:py-20">
-      <div className="container mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="page-container">
 
         {/* Section Intro */}
         <div className="mb-8 sm:mb-12">

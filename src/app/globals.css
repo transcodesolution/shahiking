@@ -13,6 +13,10 @@
 }
 
 @layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-[1920px] px-4 sm:px-6 md:px-10 lg:px-14 xl:px-25;
+  }
+
   .display-heading {
     font-family: var(--font-heading);
     @apply text-[25px] leading-8.75

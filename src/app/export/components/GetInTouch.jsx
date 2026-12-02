@@ -5,7 +5,7 @@ import React from "react";
 export default function GetInTouch() {
   return (
     <div className="py-12 md:py-16 relative z-0">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="page-container relative">
         {/* Background Card */}
         <div className="relative rounded-[20px] md:rounded-[30px] overflow-hidden border border-[#C1C8C2]">
           <Image

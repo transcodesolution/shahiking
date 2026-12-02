@@ -62,7 +62,7 @@ export default function RegularRelatedProducts({
 
   return (
     <section className="bg-secondary py-14 sm:py-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-370">
+      <div className="page-container">
         <h2 className="font-heading text-3xl sm:text-4xl lg:text-[48px] font-bold text-[#0E0E0E] text-center mb-10 sm:mb-12">
           {title}
         </h2>

@@ -23,7 +23,7 @@ export default function Testimonials({
     <section className={`${bg} overflow-hidden py-5 sm:py-25`}>
       <div className="mx-auto w-full">
         {/* Section Header */}
-        <div className="text-center sm:mb-25">
+        <div className="page-container text-center sm:mb-25">
           <h2 className="font-heading text-4xl font-bold leading-tight text-[#0E0E0E] sm:text-5xl">
             What Our{" "}
             <span className="text-primary">Customers Say</span>

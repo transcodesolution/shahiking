@@ -36,7 +36,7 @@ const pillars = [
 export default function CoreProductPillars() {
   return (
     <section className="bg-[#FCFCFC] pb-16 pt-4 sm:pb-20 sm:pt-6 lg:pb-24">
-      <div className="container mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="page-container">
 
         {/* Section Heading */}
         <h3 className="mb-4 text-sm lg:text-2xl font-semibold uppercase tracking-[0.18em] text-primary sm:mb-6">

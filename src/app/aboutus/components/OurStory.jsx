@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function OurStory() {
   return (
     <section className="bg-[#FCFCFC] py-16 sm:py-20 lg:py-24">
-      <div className="container mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="page-container">
         <div className="flex flex-col items-center gap-10 lg:flex-row lg:gap-12 xl:gap-16">
 
           {/* Story Image */}
