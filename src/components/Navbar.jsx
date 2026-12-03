@@ -212,7 +212,7 @@ export default function Navbar() {
   const productHref = isExportMode ? "/export/products" : "/product";
 
   const actionHref = isExportMode ? "/" : "/export";
-  const actionLabel = isExportMode ? "Buy Online" : "Global Exports";
+  const actionLabel = isExportMode ? "Retail Store" : "Global Exports";
 
   const clearProductCloseTimer = () => {
     if (productCloseTimer.current) {
