@@ -8,7 +8,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/lemon-taste-seasoning.webp",
+    img: "/Image/product/export/lemon-taste.webp",
   },
   {
     id: 6,
@@ -19,7 +19,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/cheddar-cheesy-seasoning.webp",
+    img: "/Image/product/export/cheddar-cheese.webp",
   },
   {
     id: 7,
@@ -30,7 +30,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/tangy-tomato-seasoning.webp",
+    img: "/Image/product/export/peri-peri-masala.webp",
   },
   {
     id: 8,
@@ -41,7 +41,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/pudina-burst-seasoning.webp",
+    img: "/Image/product/export/pure-bean-fit-tofu.webp",
   },
   {
     id: 9,
@@ -52,7 +52,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/pizza-pasta-seasoning.webp",
+    img: "/Image/product/export/shahi-biryani-masala.webp",
   },
   {
     id: 10,
@@ -63,7 +63,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/jain-peri-peri-seasoning.webp",
+    img: "/Image/product/export/red-spice-blend.webp",
   },
   {
     id: 11,
@@ -74,7 +74,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/peri-peri-seasoning.webp",
+    img: "/Image/product/export/peri-peri-masala.webp",
   },
   {
     id: 12,
@@ -85,7 +85,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/garlic-bread-seasoning.webp",
+    img: "/Image/product/export/dry-chilli.webp",
   },
   {
     id: 13,
@@ -96,7 +96,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/tomato-cheese-seasoning.webp",
+    img: "/Image/product/export/peri-peri-masala.webp",
   },
   {
     id: 14,
@@ -107,7 +107,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/chat-masala.webp",
+    img: "/Image/product/export/chaat-masala.webp",
   },
   {
     id: 15,
@@ -118,7 +118,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/chhas-masala.webp",
+    img: "/Image/product/export/chaat-masala.webp",
   },
   {
     id: 16,
@@ -129,7 +129,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/chhole-masala.webp",
+    img: "/Image/product/export/chhole-masala.webp",
   },
   {
     id: 17,
@@ -140,7 +140,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/garam-masala.webp",
+    img: "/Image/product/export/garam-masala.webp",
   },
   {
     id: 18,
@@ -151,7 +151,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/kitchen-king-masala.webp",
+    img: "/Image/product/export/kitchen-king-masala.webp",
   },
   {
     id: 19,
@@ -162,7 +162,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/pani-puri-masala.webp",
+    img: "/Image/product/export/peri-peri-makhana.webp",
   },
   {
     id: 20,
@@ -173,7 +173,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/pav-bhaji-masala.webp",
+    img: "/Image/product/export/pav-bhaji-masala.webp",
   },
   {
     id: 21,
@@ -184,7 +184,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/punjabi-gravy-masala.webp",
+    img: "/Image/product/export/pav-bhaji-masala.webp",
   },
   {
     id: 22,
@@ -195,7 +195,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/sambhar-masala.webp",
+    img: "/Image/product/export/pav-bhaji-masala.webp",
   },
   {
     id: 23,
@@ -206,7 +206,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/shahi-biryani-masala.webp",
+    img: "/Image/product/export/shahi-biryani-masala.webp",
   },
   {
     id: 24,
@@ -217,7 +217,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/amchur-spices.webp",
+    img: "/Image/product/export/amchur.webp",
   },
   {
     id: 25,
@@ -228,7 +228,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/bay-leaves.webp",
+    img: "/Image/product/export/bay-leaves.webp",
   },
   {
     id: 26,
@@ -239,7 +239,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/black-pepper.webp",
+    img: "/Image/product/export/black-pepper.webp",
   },
   {
     id: 27,
@@ -250,7 +250,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/cigarette-cassia.webp",
+    img: "/Image/product/export/cigarette-cassia.webp",
   },
   {
     id: 28,
@@ -261,7 +261,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/clove-spices.webp",
+    img: "/Image/product/export/clove.webp",
   },
   {
     id: 29,
@@ -272,7 +272,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/coriander-seeds.webp",
+    img: "/Image/product/export/coriander-seeds-closeup.webp",
   },
   {
     id: 30,
@@ -283,7 +283,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/cumin-seeds.webp",
+    img: "/Image/product/export/cumin-seeds.webp",
   },
   {
     id: 31,
@@ -294,7 +294,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/cigarette-cassia.webp",
+    img: "/Image/product/export/dry-chilli.webp",
   },
   {
     id: 32,
@@ -305,7 +305,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/dry-ginger.webp",
+    img: "/Image/product/export/dried-ginger.webp",
   },
   {
     id: 33,
@@ -316,7 +316,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/fenugreek-seeds.webp",
+    img: "/Image/product/export/fenugreek-seeds.webp",
   },
   {
     id: 34,
@@ -327,7 +327,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/mustard-seeds.webp",
+    img: "/Image/product/export/mustard-seeds.webp",
   },
   {
     id: 35,
@@ -338,7 +338,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/nutmeg.webp",
+    img: "/Image/product/export/coriander-seeds.webp",
   },
   {
     id: 36,
@@ -349,7 +349,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/split-cassia.webp",
+    img: "/Image/product/export/cigarette-cassia.webp",
   },
   {
     id: 37,
@@ -360,7 +360,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/star-anise.webp",
+    img: "/Image/product/export/star-anise-spice.webp",
   },
   {
     id: 38,
@@ -371,7 +371,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/chilli-flakes.webp",
+    img: "/Image/product/export/chilli-flakes.webp",
   },
   {
     id: 39,
@@ -382,7 +382,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/garlic-powder.webp",
+    img: "/Image/product/export/garlic-powder.webp",
   },
   {
     id: 40,
@@ -393,7 +393,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/onion-powder.webp",
+    img: "/Image/product/export/onion-powder.webp",
   },
   {
     id: 41,
@@ -404,7 +404,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/oregano.webp",
+    img: "/Image/product/export/dried-oregano.webp",
   },
   {
     id: 42,
@@ -415,7 +415,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/tomato-powder.webp",
+    img: "/Image/product/export/pudina-burst.webp",
   },
   {
     id: 43,
@@ -426,7 +426,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/coriander-cumin.webp",
+    img: "/Image/product/export/golden-spice-powder.webp",
   },
   {
     id: 44,
@@ -437,7 +437,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/kashmiri-chilli.webp",
+    img: "/Image/product/export/pudina-burst.webp",
   },
   {
     id: 45,
@@ -448,7 +448,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/red-chilli.webp",
+    img: "/Image/product/export/pudina-burst.webp",
   },
   {
     id: 46,
@@ -459,7 +459,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/spicy-red-chilli.webp",
+    img: "/Image/product/export/pudina-burst.webp",
   },
   {
     id: 47,
@@ -470,7 +470,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/buy/turmeric-powder.webp",
+    img: "/Image/product/export/chhole-masala.webp",
   },
 ];
 
