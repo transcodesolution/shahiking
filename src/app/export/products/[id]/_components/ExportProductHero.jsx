@@ -364,7 +364,7 @@ export default function ExportProductHero({
           <div className="flex flex-col w-full">
 
             {/* Product Title */}
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-primary leading-tight">
+            <h1 className="hero-heading font-semibold text-primary leading-tight">
               {product.name}
             </h1>
 
@@ -393,9 +393,9 @@ export default function ExportProductHero({
             {/* Product Information Cards */}
             {infoCards.length > 0 && (
               <div className="mt-7">
-                <h2 className="text-lg sm:text-xl xl:text-2xl font-semibold text-primary mb-3">
+                <h3 className="text-lg sm:text-xl xl:text-2xl font-semibold text-primary mb-3">
                   Product Information
-                </h2>
+                </h3>
 
                 <div className="grid auto-rows-fr grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                   {infoCards.map((card) =>

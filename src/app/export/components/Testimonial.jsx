@@ -25,9 +25,9 @@ export default function Testimonial() {
         <h5 className="body-sm bg-primary text-white rounded-full px-4 py-1 inline-block">
           Testimonials
         </h5>
-        <h1 className="display-heading text-primary font-bold mt-3">
+        <h2 className="display-heading text-primary font-bold mt-3">
           Read Our Creative People Story
-        </h1>
+        </h2>
         <p className="body-md text-black mt-2">
           Real stories from real people!
         </p>

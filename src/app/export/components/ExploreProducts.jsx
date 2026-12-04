@@ -69,9 +69,9 @@ export default function ExploreProducts() {
       `}</style>
       <div className="page-container">
         <div>
-          <h1 className="display-heading text-primary font-bold text-center mb-3">
+          <h2 className="display-heading text-primary font-bold text-center mb-3">
             <span className="text-black">Explore</span> Products
-          </h1>
+          </h2>
           <p className="text-[#7C7C7E] body-md text-center mb-3">
             Premium foods for everyday goodness.
           </p>

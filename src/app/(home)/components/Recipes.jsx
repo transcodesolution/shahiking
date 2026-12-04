@@ -92,9 +92,9 @@ export default function Recipes() {
 
                   {/* Content */}
                   <div className="p-6 border-2 border-secondary inset-shadow-sm inset-shadow-[#BABABA40] rounded-b-[40px] h-full">
-                    <h2 className="body-md font-medium text-black">
+                    <h3 className="body-md font-medium text-black">
                       {item.title}
-                    </h2>
+                    </h3>
                     <p className="body-sm text-black mt-2 text-sm">
                       {item.details}
                     </p>

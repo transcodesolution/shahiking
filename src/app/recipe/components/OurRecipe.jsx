@@ -10,14 +10,14 @@ export default function OurRecipe() {
       className="relative overflow-hidden bg-[#F6F6F6] pb-10 md:pb-12">
       <div className="page-container relative z-10">
         {/* Section Heading */}
-        <div className="mb-3 flex items-center justify-between border-b border-[#E8E1D3] pb-5">
-          <h2 className="font-heading text-xl md:text-[24px] font-semibold text-primary">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E1D3] pb-5">
+          <h2 className="display-heading font-semibold text-primary">
             Latest Recipes
           </h2>
 
           <Link
             href="/recipe"
-            className="inline-flex items-center gap-2 text-lg md:text-xl font-medium text-primary transition-colors hover:text-[#5F470B]">
+            className="inline-flex shrink-0 items-center gap-2 text-lg md:text-xl font-medium text-primary transition-colors hover:text-[#5F470B]">
             See All Recipes
             <span aria-hidden="true">→</span>
           </Link>

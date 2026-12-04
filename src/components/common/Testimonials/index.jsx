@@ -24,7 +24,7 @@ export default function Testimonials({
       <div className="mx-auto w-full">
         {/* Section Header */}
         <div className="page-container text-center sm:mb-25">
-          <h2 className="font-heading text-4xl font-bold leading-tight text-[#0E0E0E] sm:text-5xl">
+          <h2 className="display-heading font-bold text-[#0E0E0E]">
             What Our{" "}
             <span className="text-primary">Customers Say</span>
           </h2>

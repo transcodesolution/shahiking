@@ -52,10 +52,10 @@ export default function RealStories() {
     <div className="bg-secondary py-12">
       <div className="page-container">
         <div>
-          <h1 className="display-heading font-semibold text-center text-primary">
+          <h2 className="display-heading font-semibold text-center text-primary">
             <span className="text-black">Real</span> Stories,{" "}
             <span className="text-black">Real</span> Partnerships
-          </h1>
+          </h2>
           <p className="body-md text-accent text-center mt-2">
             See what our global partners say about working with us.
           </p>
@@ -79,9 +79,9 @@ export default function RealStories() {
               />
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-linear-to-t from-black/80 to-transparent px-3 pb-3 pt-10">
-                <h2 className="text-sm font-semibold text-white">
+                <h3 className="text-sm font-semibold text-white">
                   {item.title}
-                </h2>
+                </h3>
 
                 {item.description && (
                   <p className="mt-1 text-xs text-white/80">

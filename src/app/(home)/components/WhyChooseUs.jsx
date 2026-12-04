@@ -38,9 +38,9 @@ export default function WhyChooseUs() {
       <div className="page-container">
         <div className="py-8 md:py-15 relative z-10">
           <div className="mb-6">
-            <h1 className="display-heading text-primary font-semibold text-center mb-4">
+            <h2 className="display-heading text-primary font-semibold text-center mb-4">
               Why Choose Shahiking?
-            </h1>
+            </h2>
             <p className="body-md text-black text-center">
               Not Just Snacks. A Standard.
             </p>

@@ -5,7 +5,7 @@ import { GrLocation } from "react-icons/gr";
 export default function ContactInformation() {
   return (
     <section className="relative z-10 rounded-[20px] border border-stroke bg-secondary p-6 sm:p-8 lg:p-9 xl:p-10">
-      <h2 className="border-b border-[#EAE8E0] pb-4 font-heading text-[30px] font-semibold leading-tight text-primary md:text-[36px] xl:text-[40px]">
+      <h2 className="border-b border-[#EAE8E0] pb-4 display-heading font-semibold text-primary">
         Contact Information
       </h2>
       <div className="mt-5 flex flex-col gap-4">

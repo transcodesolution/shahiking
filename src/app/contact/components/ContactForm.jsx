@@ -92,7 +92,7 @@ export default function ContactForm() {
     <section className="relative z-10">
       <div className="rounded-[20px] border border-stroke bg-secondary p-6 sm:p-8 lg:p-9 xl:p-10">
           <form onSubmit={handleSubmit}>
-            <h2 className="font-heading text-[30px] font-semibold leading-tight text-primary md:text-[36px] xl:text-[40px]">
+            <h2 className="display-heading font-semibold text-primary">
               Let&apos;s Get in Touch
             </h2>
             <p className="mt-3 max-w-146.75 text-[14px] leading-6 text-[#5D594D] md:text-[16px]">Fill out the royal inquiry form below and our dedicated culinary advisors will respond with utmost promptness.</p>

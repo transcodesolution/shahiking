@@ -42,9 +42,9 @@ export default function PackagingOptions() {
     <div className="py-6 md:py-8">
       <div className="page-container">
         <div>
-            <h1 className='display-heading text-primary font-bold text-center'>
+            <h2 className='display-heading text-primary font-bold text-center'>
                 Packaging Options
-            </h1>
+            </h2>
           </div>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 py-6 md:py-8">
           {packagingData.map((item) => {

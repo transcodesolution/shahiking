@@ -9,7 +9,7 @@ export default function Hero() {
     <main className="relative z-0 bg-[#FCFCFC] pb-16 pt-28 lg:pb-20 lg:pt-32">
       <div className="page-container">
         <header className="mb-10 text-center md:mb-14">
-          <h1 className="font-heading text-[40px] font-semibold leading-tight text-primary md:text-[48px] xl:text-[64px]">
+          <h1 className="hero-heading font-semibold leading-tight text-primary">
             Contact Us
           </h1>
           <p className="mx-auto mt-2 max-w-142.5 text-[14px] leading-[1.4] text-[#0E0E0E] md:text-[16px]">

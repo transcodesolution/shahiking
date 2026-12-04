@@ -50,7 +50,7 @@ export default function WhyChoose() {
             Integrity &amp; Rigor
           </span>
 
-          <h2 className="font-heading text-4xl font-bold leading-tight text-[#0E0E0E] sm:text-5xl lg:text-6xl">
+          <h2 className="display-heading font-bold text-[#0E0E0E]">
             Why Choose{" "}
             <span className="text-primary">
               ShahiKing Exports

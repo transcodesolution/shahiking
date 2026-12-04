@@ -22,7 +22,7 @@ export default function Hero() {
 
           {/* Left Content */}
           <div className="text-left">
-            <h1 className="font-heading text-4xl font-bold leading-tight tracking-normal text-[#F6F6F6] sm:text-5xl lg:text-[58px] xl:text-[64px]">
+            <h1 className="hero-heading font-bold leading-tight tracking-normal text-[#F6F6F6]">
               Nourishing Modern
               <span className="block">Lifestyles with</span>
               <span>Premium Health Foods</span>

@@ -29,7 +29,7 @@ export default function FilterDrawer({
         ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-center justify-between p-4">
-          <h1 className="text-2xl font-semibold text-primary">Filter</h1>
+          <h2 className="text-2xl font-semibold text-primary">Filter</h2>
           <button
             type="button"
             className="mr-3 text-sm font-semibold text-primary underline"

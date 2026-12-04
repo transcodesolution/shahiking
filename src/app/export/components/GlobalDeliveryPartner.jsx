@@ -9,10 +9,10 @@ export default function GlobalDeliveryPartner() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-x-6 py-6">
           <div className="w-full xl:max-w-150">
             <div>
-              <h1 className="font-heading text-black font-bold leading-tight text-[32px] sm:text-[42px] md:text-[52px] lg:text-[64px] xl:text-[72px]">
+              <h2 className="display-heading text-black font-bold">
                 Global Delivery
                 <span className="xl:block text-primary">Partners</span>
-              </h1>
+              </h2>
               <p className="flex items-center gap-2 body-md py-3 font-medium">
                 Reliable Shipping
                 <span className="text-primary">

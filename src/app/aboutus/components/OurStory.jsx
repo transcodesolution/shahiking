@@ -33,7 +33,7 @@ export default function OurStory() {
               Our Heritage &amp; Evolution
             </span>
 
-            <h2 className="mb-5 font-heading text-4xl font-bold leading-tight text-primary sm:mb-6 sm:text-5xl lg:text-6xl">
+            <h2 className="mb-5 display-heading font-bold text-primary sm:mb-6">
               Our Story
             </h2>
 

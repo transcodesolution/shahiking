@@ -16,7 +16,7 @@ export default function Hero() {
       <span className="absolute inset-0 bg-[#00000050] z-1"></span>
 
       <div className="page-container relative z-10 flex flex-col items-center justify-center text-center pt-20 sm:pt-24 md:pt-28">
-        <h1 className="font-heading text-[32px] sm:text-[36px] md:text-[48px] lg:text-[64px] font-semibold text-secondary mx-auto leading-[1.2]">
+        <h1 className="hero-heading font-semibold text-secondary mx-auto leading-[1.2]">
           Eat Clean. Live Pure.
           <span className="block">Feel Powerful.</span>
         </h1>

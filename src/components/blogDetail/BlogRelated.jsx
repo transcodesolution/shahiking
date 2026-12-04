@@ -12,7 +12,7 @@ export default function BlogRelated() {
         {/* Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 sm:mb-10 lg:mb-12">
           <div className="flex items-center gap-3 sm:gap-4">
-            <h2 className="font-heading text-2xl font-bold text-primary sm:text-[28px] md:text-[32px]">
+            <h2 className="display-heading font-bold text-primary">
               You May Also Like
             </h2>
             <span className="hidden sm:inline-block h-[1.5px] w-12 sm:w-16 bg-[#BFA35E]" />

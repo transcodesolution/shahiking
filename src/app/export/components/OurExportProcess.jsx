@@ -44,9 +44,9 @@ export default function OurExportProcess() {
     <div className="py-8">
       <div className="page-container">
         <div>
-          <h1 className="display-heading text-primary text-center font-bold">
+          <h2 className="display-heading text-primary text-center font-bold">
             Our Export Process
-          </h1>
+          </h2>
         </div>
 
         <div className="relative hidden md:block py-8">

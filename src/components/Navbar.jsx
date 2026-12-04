@@ -266,7 +266,8 @@ export default function Navbar() {
 
   // Navigation styles
   const navClass = (path) =>
-    `body-sm font-medium py-[8px] px-[10px] xl:px-[12px] 2xl:px-[16px]
+    `whitespace-nowrap font-medium py-1.5 px-2.5 xl:py-2 xl:px-3 2xl:px-4
+    text-sm leading-5 xl:text-base xl:leading-6
     transition-all duration-300 ${
       isActive(path)
         ? "bg-primary text-secondary rounded-2xl"
@@ -295,8 +296,8 @@ export default function Navbar() {
       >
       <div className="page-container">
       <div
-        className={`flex items-center justify-between transition-all duration-500 ${
-          scrolled ? "py-2" : "bg-white rounded-full px-4 sm:px-6 py-2"
+        className={`flex items-center justify-between gap-3 xl:gap-5 transition-all duration-500 ${
+          scrolled ? "py-2" : "bg-white rounded-full px-4 sm:px-6 lg:px-5 xl:px-6 py-2"
         }`}
       >
         {/* LOGO */}
@@ -311,12 +312,12 @@ export default function Navbar() {
             width={130}
             height={78}
             priority
-            className="w-auto h-12 xl:h-13 object-contain"
+            className="w-auto h-10 sm:h-11 lg:h-10 xl:h-12 2xl:h-13 object-contain"
           />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-3">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-3 min-w-0">
           {/* HOME */}
           <Link href={homeHref} className={navClass(homeHref)}>
             Home
@@ -325,7 +326,7 @@ export default function Navbar() {
          
           {isExportMode ? (
             <div
-              className={`relative group flex items-center ${navClass("/export/products")}`}
+              className={`relative group flex items-center gap-1 ${navClass("/export/products")}`}
               onPointerEnter={handleProductPointerEnter}
             >
               <Link
@@ -352,7 +353,9 @@ export default function Navbar() {
               {/* Export Products Dropdown */}
               <div
                 onPointerEnter={clearProductCloseTimer}
-                className={`fixed left-0 top-20 z-50 w-full pt-2 transition-all duration-300 ${
+                className={`fixed left-0 z-50 w-full pt-2 transition-all duration-300 ${
+                  scrolled ? "top-15 xl:top-16" : "top-20 xl:top-22"
+                } ${
                   productOpen
                     ? "visible opacity-100 translate-y-0 pointer-events-auto"
                     : "invisible opacity-0 translate-y-2 pointer-events-none"
@@ -371,7 +374,7 @@ export default function Navbar() {
             </div>
           ) : (
             <div
-              className={`relative group flex items-center ${navClass("/product")}`}
+              className={`relative group flex items-center gap-1 ${navClass("/product")}`}
               onPointerEnter={handleProductPointerEnter}
             >
               <Link
@@ -398,7 +401,9 @@ export default function Navbar() {
               {/* E-Commerce Product Dropdown */}
               <div
                 onPointerEnter={clearProductCloseTimer}
-                className={`fixed left-0 top-20 z-50 w-full pt-2 transition-all duration-300 ${
+                className={`fixed left-0 z-50 w-full pt-2 transition-all duration-300 ${
+                  scrolled ? "top-15 xl:top-16" : "top-20 xl:top-22"
+                } ${
                   productOpen
                     ? "visible opacity-100 translate-y-0 pointer-events-auto"
                     : "invisible opacity-0 translate-y-2 pointer-events-none"
@@ -437,14 +442,15 @@ export default function Navbar() {
         </nav>
 
         {/* DESKTOP RIGHT SIDE */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+        <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-6 shrink-0">
           <SearchBar />
 
           <Link
             href={actionHref}
             className="
               bg-primary text-white border border-primary
-              py-2 px-4 xl:px-6 rounded-2xl whitespace-nowrap
+              text-sm leading-5 xl:text-base xl:leading-6 font-medium
+              py-1.5 px-3.5 xl:py-2 xl:px-5 2xl:px-6 rounded-2xl whitespace-nowrap
               transition-all duration-300
               hover:bg-white hover:text-primary hover:shadow-lg
             "
@@ -460,8 +466,8 @@ export default function Navbar() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           className="
-            lg:hidden flex items-center justify-center
-            w-11 h-11 rounded-2xl bg-primary
+            lg:hidden flex items-center justify-center shrink-0
+            w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-primary
             text-white text-2xl cursor-pointer
           "
         >
@@ -473,8 +479,9 @@ export default function Navbar() {
       {/* MOBILE NAVIGATION */}
       <div
         className={`
-          lg:hidden fixed top-20 left-0 w-full
+          lg:hidden fixed left-0 w-full
           transition-all duration-300
+          ${scrolled ? "top-16" : "top-20"}
           ${
             menuOpen
               ? "opacity-100 visible translate-y-0"
@@ -487,7 +494,7 @@ export default function Navbar() {
           className="
             bg-primary/95 backdrop-blur-xl
             border border-white/20 shadow-2xl
-            rounded-3xl overflow-hidden
+            rounded-3xl overflow-y-auto max-h-[calc(100vh-6rem)]
           "
         >
           <nav className="flex flex-col px-6 py-5 gap-1">
@@ -631,7 +638,7 @@ export default function Navbar() {
             {/* MOBILE SEARCH */}
             <div className="pt-4">
               <div className="bg-white/10 rounded-2xl p-2 backdrop-blur-sm">
-                <SearchBar className="w-full" />
+                <SearchBar className="w-full" onSearch={closeMobileMenu} />
               </div>
             </div>
 

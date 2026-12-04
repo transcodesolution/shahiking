@@ -15,7 +15,7 @@ export default function ProductInfo({ product }) {
   };
   return (
     <div className="bg-white p-6.5 rounded-[30px] shadow-brand">
-      <h1 className="display-heading text-primary font-semibold">
+      <h1 className="hero-heading text-primary font-semibold">
         {product.name}
       </h1>
 

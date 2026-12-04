@@ -24,7 +24,7 @@ export default function Hero() {
               The Shahiking Journal
             </p>
 
-            <h1 className="max-w-175 font-heading text-4xl font-bold leading-[1.08] text-[#927015] sm:text-[44px] md:text-[52px] lg:text-[56px] xl:text-[60px]">
+            <h1 className="max-w-175 hero-heading font-bold leading-[1.08] text-[#927015]">
               Fresh Reads for a Healthier, Stronger You
             </h1>
 
@@ -90,10 +90,10 @@ export default function Hero() {
                   </span>
                 </div>
 
-                <h2 className="mt-2.5 font-heading text-xl font-semibold leading-[1.4] text-[#896811] sm:text-2xl">
+                <h3 className="mt-2.5 font-heading text-xl font-semibold leading-[1.4] text-[#896811] sm:text-2xl">
                   The Science of Clean Plant Protein: Maximizing
                   Bioavailability &amp; Vitality
-                </h2>
+                </h3>
 
                 <p className="mt-2.5 text-sm leading-6 text-[#7C7C7E] sm:text-base sm:leading-6.5">
                   Unpack how combining sprouted legumes with golden pea

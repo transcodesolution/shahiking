@@ -76,7 +76,7 @@ export default function Hero() {
                       PREMIUM SPICE EXPORTS
                     </p>
 
-                    <h1 className="font-heading text-[clamp(35px,5vw,65px)] font-bold leading-tight text-black">
+                    <h1 className="hero-heading font-bold leading-tight text-black">
                       Rooted in India.
                       <span className="block text-primary">
                         Ready for the World.
@@ -101,7 +101,7 @@ export default function Hero() {
               {/* Second Slide Title */}
               {!slide.showContent && (
                 <div className="page-container absolute inset-x-0 top-[40%] z-10 flex justify-center sm:top-[15%] md:top-[25%]">
-                  <h2 className="font-heading text-center text-[40px] font-bold uppercase leading-[1.15] text-black lg:text-[50px] xl:text-[80px]">
+                  <h2 className="hero-heading text-center font-bold uppercase leading-[1.15] text-black">
                     From <span className="text-primary">India</span> To
                     <span className="block"> 
                        the <span className="text-primary">World</span>

@@ -18,9 +18,9 @@ export default function GetInTouch() {
 
           {/* Content */}
           <div className="absolute inset-0 flex flex-col justify-center max-w-full lg:max-w-150 xl:max-w-169 mx-auto lg:ml-12 xl:ml-18 px-6 lg:px-0">
-            <h1 className="display-heading font-semibold text-primary max-w-169">
+            <h2 className="display-heading font-semibold text-primary max-w-169">
               Let's Build a Healthy Future Together
-            </h1>
+            </h2>
 
             <p className="text-[14px] sm:text-[16px] md:text-[18px] text-[#333333] mt-4 mb-2 max-w-full lg:max-w-150 xl:max-w-169">
              Partner with Shahiking for premium-quality healthy food products backed by reliable manufacturing,

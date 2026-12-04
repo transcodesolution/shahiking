@@ -25,9 +25,9 @@ export default function WhatIsShahiking() {
             />
           </div>
           <div className="max-w-full lg:max-w-115 xl:max-w-145 text-left relative z-50">
-            <h1 className="display-heading text-secondary font-semibold mb-3">
+            <h2 className="display-heading text-secondary font-semibold mb-3">
               What Is Shahiking?
-            </h1>
+            </h2>
             <p className="body-md text-secondary mb-8">
               Shahiking is a modern vegan food brand dedicated to health,
               nutrition, and conscious living. We create plant based foods that

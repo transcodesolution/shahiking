@@ -13,7 +13,7 @@ export default function FAQ() {
               FAQ
             </p>
 
-            <h2 className="mb-4 font-heading text-xl font-bold leading-tight text-primary lg:text-2xl">
+            <h2 className="mb-4 display-heading font-bold text-primary">
               Frequently Asked Questions
             </h2>
 

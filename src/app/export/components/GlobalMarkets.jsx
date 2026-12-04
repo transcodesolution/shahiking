@@ -34,9 +34,9 @@ export default function GlobalMarkets() {
     <div className="bg-secondary py-6 md:py-8">
       <div className="page-container">
         <div className="py-4">
-          <h1 className="display-heading text-primary font-bold text-center mb-2">
+          <h2 className="display-heading text-primary font-bold text-center mb-2">
             Global Markets We Serve
-          </h1>
+          </h2>
           <p className="body-md text-center">
             We welcome business inquiries from buyers across the world.
           </p>

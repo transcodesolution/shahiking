@@ -56,12 +56,12 @@ export default function SearchBar({ className = "", onSearch }) {
     <div ref={wrapperRef} className={`relative ${className}`}>
       <form
         onSubmit={handleSearch}
-        className="bg-secondary rounded-2xl flex justify-between items-center w-full lg:max-w-42 xl:max-w-48 2xl:max-w-62 border border-gray-300  transition-all shadow-sm px-2"
+        className="bg-secondary rounded-2xl flex justify-between items-center w-full lg:max-w-36 xl:max-w-48 2xl:max-w-62 border border-gray-300 transition-all shadow-sm px-1.5 xl:px-2"
       >
         <input
           type="text"
           placeholder="Search"
-          className="px-2 py-2 w-full outline-none placeholder-text-accent"
+          className="px-2 py-1.5 xl:py-2 w-full min-w-0 text-sm xl:text-base outline-none placeholder-text-accent"
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);
@@ -77,7 +77,7 @@ export default function SearchBar({ className = "", onSearch }) {
             if (onSearch) onSearch();
             router.push(isExport ? "/export/products" : "/product");
           }}
-          className="text-black text-xl px-3 py-2 cursor-pointer"
+          className="text-black text-lg xl:text-xl px-2 xl:px-3 py-1.5 xl:py-2 shrink-0 cursor-pointer"
         >
           <BiSearchAlt />
         </button>
@@ -86,7 +86,7 @@ export default function SearchBar({ className = "", onSearch }) {
       {/* Suggestions */}
 
       {showSuggestions && search.trim().length > 0 && (
-        <div className="absolute top-full right-0 lg:left-0 mt-2 w-full lg:w-65 xl:w-102 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-50">
+        <div className="absolute top-full right-0 mt-2 w-full lg:w-75 xl:w-96 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-50">
           <div className="px-5 py-4 text-sm font-medium text-accent">
             Search Suggestions
           </div>

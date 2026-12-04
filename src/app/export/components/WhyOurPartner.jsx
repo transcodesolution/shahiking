@@ -21,9 +21,9 @@ export default function WhyOurPartner() {
       </div>
       <div className="page-container">
         <div className="relative z-10">
-          <h1 className="text-secondary display-heading font-semibold text-center">
+          <h2 className="text-secondary display-heading font-semibold text-center">
             Why Partner With Shahiking Foods?
-          </h1>
+          </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-6 xl:gap-8 pt-5 mt-5 z-10">
           <div className="bg-secondary border border-[#C1C8C2] p-6 rounded-2xl flex flex-col gap-4 items-center transition-all duration-500 group cursor-pointer z-10">

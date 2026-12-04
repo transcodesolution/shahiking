@@ -76,7 +76,7 @@ export default function ExportRelatedProducts({
   return (
     <section className="bg-secondary py-14 sm:py-20">
       <div className="page-container">
-        <h2 className="font-heading text-3xl sm:text-4xl lg:text-[48px] font-bold text-[#0E0E0E] text-center mb-10 sm:mb-12">
+        <h2 className="display-heading font-bold text-[#0E0E0E] text-center mb-10 sm:mb-12">
           {title}
         </h2>
 

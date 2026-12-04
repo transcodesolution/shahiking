@@ -49,7 +49,7 @@ export default function BlogHero({ item }) {
         </div>
 
         {/* Centered Article Title */}
-        <h1 className="mx-auto mt-5 max-w-260 text-center font-heading text-[30px] font-bold leading-[1.14] tracking-[-0.01em] text-primary sm:mt-6 sm:text-[40px] md:text-[50px] lg:text-[58px] xl:text-[64px]">
+        <h1 className="hero-heading mx-auto mt-5 max-w-260 text-center font-bold leading-[1.14] tracking-[-0.01em] text-primary sm:mt-6">
           {title}
         </h1>
 
