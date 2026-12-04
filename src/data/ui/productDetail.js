@@ -1181,9 +1181,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/amchur-powder.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/amchur-1.webp",
+      "/Image/product/buy/amchur-2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "300 kcal" },
@@ -1231,9 +1231,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/bay-leaves-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/bay-leaves-pack1.webp",
+      "/Image/product/buy/bay-leaves-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "313 kcal" },
@@ -1279,9 +1279,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/black-pepper-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/black-pepper-pack1.webp",
+      "/Image/product/buy/black-pepper-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "255 kcal" },
@@ -1327,9 +1327,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/cigarette-cassia-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/cigarette-cassia-pack1.webp",
+      "/Image/product/buy/cigarette-cassia-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "247 kcal" },
@@ -1375,9 +1375,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/clove-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/clove-pack1.webp",
+      "/Image/product/buy/clove-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "323 kcal" },
@@ -1422,10 +1422,10 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/buy/tofu-img.webp",
-      "/Image/product/buy/tofu-img1.webp",
-      "/Image/product/buy/product-gallery-2.webp",
-      "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/coriander-seeds.webp",
+      "/Image/product/buy/coriander-seeds-pack1.webp",
+      "/Image/product/buy/coriander-seeds-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "298 kcal" },
@@ -1470,10 +1470,10 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/buy/tofu-img.webp",
-      "/Image/product/buy/tofu-img1.webp",
-      "/Image/product/buy/product-gallery-2.webp",
-      "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/cumin-seeds-pack.webp",
+      "/Image/product/buy/cumin-seeds-pack1.webp",
+      "/Image/product/buy/cumin-seeds-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "375 kcal" },
@@ -1518,10 +1518,10 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/buy/tofu-img.webp",
-      "/Image/product/buy/tofu-img1.webp",
-      "/Image/product/buy/product-gallery-2.webp",
-      "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/dry-chilli-pack.webp",
+      "/Image/product/buy/dry-chilli-pack1.webp",
+      "/Image/product/buy/dry-chilli-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "282 kcal" },
@@ -1566,10 +1566,10 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/buy/tofu-img.webp",
-      "/Image/product/buy/tofu-img1.webp",
-      "/Image/product/buy/product-gallery-2.webp",
-      "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/dry-ginger-pack.webp",
+      "/Image/product/buy/dry-ginger-pack1.webp",
+      "/Image/product/buy/dry-ginger-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "335 kcal" },
@@ -1615,9 +1615,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/fenugreek-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/fenugreek-seeds-pack1.webp",
+      "/Image/product/buy/fenugreek-seeds-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "323 kcal" },
@@ -1663,9 +1663,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/mustard-seeds-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/mustard-seeds-pack1.webp",
+      "/Image/product/buy/mustard-seeds-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "508 kcal" },
@@ -1711,9 +1711,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/nutmeg-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/nutmeg-pack1.webp",
+      "/Image/product/buy/nutmeg-pack2.webp",
+      "/Image/product/buy/premium-masala.webp"
     ],
     nutrition: [
       { name: "Energy", value: "525 kcal" },
@@ -1759,9 +1759,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/split-cassia-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/split-cassia-pack1.webp",
+      "/Image/product/buy/split-cassia-pack2.webp",
+      "/Image/product/buy/premium-masala.webp",
     ],
     nutrition: [
       { name: "Energy", value: "247 kcal" },
@@ -1807,9 +1807,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/star-anise-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/staranise-pack1.webp",
+      "/Image/product/buy/staranise-pack2.webp",
+      "/Image/product/buy/premium-masala.webp",
     ],
     nutrition: [
       { name: "Energy", value: "337 kcal" },
@@ -2105,9 +2105,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/coriander-cumin-powder.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/coriander-cumin-powder1.webp",
+      "/Image/product/buy/coriander-cumin-powder2.webp",
+      "/Image/product/buy/premium-masala.webp",
     ],
     nutrition: [
       { name: "Energy", value: "17 kcal" },
@@ -2155,9 +2155,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/kashmiri-chilli-powder.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/kashmiri-chilli-powder1.webp",
+      "/Image/product/buy/kashmiri-chilli-powder2.webp",
+      "/Image/product/buy/premium-masala.webp",
     ],
     nutrition: [
       { name: "Energy", value: "17.5 kcal" },
@@ -2205,9 +2205,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/red-chilli-powder.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/red-chilli-powder1.webp",
+      "/Image/product/buy/red-chilli-powder2.webp",
+      "/Image/product/buy/premium-masala.webp",
     ],
     nutrition: [
       { name: "Energy", value: "18.75 kcal" },
@@ -2255,9 +2255,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/spicy-red-chilli-powder.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/spicy-red-chilli-powder1.webp",
+      "/Image/product/buy/spicy-red-chilli-powder2.webp",
+      "/Image/product/buy/premium-masala.webp",
     ],
     nutrition: [
       { name: "Energy", value: "18.75 kcal" },
@@ -2305,9 +2305,9 @@ export const productsDetail = [
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
       "/Image/product/buy/turmeric-powder-pack.webp",
-      // "/Image/product/buy/tofu-img1.webp",
-      // "/Image/product/buy/product-gallery-2.webp",
-      // "/Image/product/buy/tofu-img4.webp",
+      "/Image/product/buy/turmeric-powder1.webp",
+      "/Image/product/buy/turmeric-powder2.webp",
+      "/Image/product/buy/premium-masala.webp",
     ],
     nutrition: [
       { name: "Energy", value: "16 kcal" },
