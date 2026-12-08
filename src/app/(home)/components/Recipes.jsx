@@ -1,22 +1,23 @@
+
 "use client";
-import React, { useRef, useState } from "react";
+
+import React, { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import "swiper/css";
-import "swiper/css/navigation";
-import { Navigation, Autoplay } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import { recipeData } from "@/data/ui/recipes";
 
 export default function Recipes() {
   const swiperRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isBeginning, setIsBeginning] = useState(true);
-  const [isEnd, setIsEnd] = useState(false);
   const iframeRefs = useRef([]);
 
+  // YouTube Embed URL
   const getEmbedUrl = (url) => {
+    if (!url) return "";
+
     const match = url.match(
-      /(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([^&?]+)/,
+      /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([^&?]+)/
     );
 
     return match
@@ -24,104 +25,136 @@ export default function Recipes() {
       : url;
   };
 
+  // Play active video and pause inactive videos
   const controlVideos = (activeIdx) => {
     iframeRefs.current.forEach((iframe, index) => {
       if (!iframe) return;
 
-      iframe.contentWindow.postMessage(
+      iframe.contentWindow?.postMessage(
         JSON.stringify({
           event: "command",
           func: index === activeIdx ? "playVideo" : "pauseVideo",
           args: [],
         }),
-        "*",
+        "*"
       );
     });
   };
 
   return (
-    <div className="bg-secondary py-8 md:py-16">
+    <section className="overflow-hidden bg-secondary py-8 sm:py-10 md:py-16">
       <div className="page-container">
+
         {/* Heading */}
         <div className="text-center">
           <h2 className="display-heading font-semibold text-primary">
             Recipes Preview
           </h2>
-          <p className="body-md text-black mt-4">
-            Healthy Recipes &amp; Smart Snack Ideas
+
+          <p className="body-md mt-4 text-black">
+            Healthy Recipes & Smart Snack Ideas
           </p>
         </div>
 
-        {/* Slider */}
-        <div className="py-12">
+        {/* Recipe Slider */}
+        <div className="py-8 sm:py-10 md:py-12">
           <Swiper
-            modules={[Navigation, Autoplay]}
-            spaceBetween={28}
+            modules={[Autoplay]}
+            spaceBetween={16}
             slidesPerView={1}
-            loop={true}
-            autoplay={{ delay: 4000, disableOnInteraction: false }}
-            onBeforeInit={(swiper) => (swiperRef.current = swiper)}
+            loop={recipeData.length > 1}
+            autoplay={{
+              delay: 4000,
+              disableOnInteraction: false,
+            }}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
             onSlideChange={(swiper) => {
-              const currentIndex = swiper.realIndex;
-              setActiveIndex(swiper.realIndex);
-              setIsBeginning(swiper.isBeginning);
-              setIsEnd(swiper.isEnd);
-              controlVideos(currentIndex);
+              controlVideos(swiper.realIndex);
             }}
             breakpoints={{
-              480: { slidesPerView: 1 },
-              640: { slidesPerView: 2 },
-              768: { slidesPerView: 2 },
-              1024: { slidesPerView: 4 },
+              480: {
+                slidesPerView: 1,
+                spaceBetween: 20,
+              },
+              640: {
+                slidesPerView: 2,
+                spaceBetween: 20,
+              },
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 24,
+              },
+              1024: {
+                slidesPerView: 3,
+                spaceBetween: 24,
+              },
+              1280: {
+                slidesPerView: 4,
+                spaceBetween: 28,
+              },
             }}
           >
             {recipeData.map((item, index) => (
-              <SwiperSlide key={item.id}>
-                <div className="bg-secondary rounded-[40px] h-150 md:h-162.5 lg:h-176.25 xl:h-157.5 flex flex-col shadow-sm m-2 shadow-[#0000004D]">
-                  {/* Image */}
-                  <div className="relative z-10 rounded-t-[40px] cursor-pointer border-2 border-secondary shadow-sm shadow-[#0000004D]">
+              <SwiperSlide key={item.id} className="h-auto!">
+                {/* Fixed Height Card */}
+                <div className="m-2 flex h-157.5 flex-col overflow-hidden rounded-[40px] bg-secondary shadow-sm shadow-[#0000004D]">
+
+                  {/* Video - Fixed 495px */}
+                  <div className="relative z-10 h-123.75 w-full shrink-0 overflow-hidden rounded-t-[40px] border-2 border-secondary shadow-sm shadow-[#0000004D]">
                     <iframe
-                      ref={(e) => (iframeRefs.current[index] = e)}
+                      ref={(element) => {
+                        iframeRefs.current[index] = element;
+                      }}
                       src={getEmbedUrl(item.video)}
-                      className="w-full h-120  relative z-10 rounded-t-[40px]"
-                      allow="autoplay"
+                      className="relative z-10 h-full w-full rounded-t-[38px]"
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                       allowFullScreen
+                      loading="lazy"
                       title={item.title}
                     />
                   </div>
 
-                  {/* Content */}
-                  <div className="p-6 border-2 border-secondary inset-shadow-sm inset-shadow-[#BABABA40] rounded-b-[40px] h-full">
-                    <h3 className="body-md font-medium text-black">
+                  {/* Content - Equal Height */}
+                  <div className="h-33.75 shrink-0 overflow-hidden rounded-b-[40px] border-2 border-secondary p-4 inset-shadow-sm inset-shadow-[#BABABA40] sm:p-5 lg:p-6">
+
+                    <h3 className="body-md line-clamp-2 font-medium text-black">
                       {item.title}
                     </h3>
-                    <p className="body-sm text-black mt-2 text-sm">
+
+                    <p className="body-sm mt-2 line-clamp-3 text-black">
                       {item.details}
                     </p>
+
                   </div>
                 </div>
               </SwiperSlide>
             ))}
           </Swiper>
 
-          {/* Arrows */}
-          <div className="flex gap-4 justify-end mt-8">
-            {/* Prev */}
+          {/* Navigation Arrows */}
+          <div className="mt-6 flex justify-end gap-4 sm:mt-8">
             <button
+              type="button"
               onClick={() => swiperRef.current?.slidePrev()}
-              className="bg-white p-3 rounded-full border-2 border-secondary shadow-sm shadow-[#0000004D] transition cursor-pointer"
+              aria-label="Previous recipes"
+              className="cursor-pointer rounded-full border-2 border-secondary bg-white p-3 shadow-sm shadow-[#0000004D] transition hover:shadow-md"
             >
               <IoIosArrowBack className="text-[18px] md:text-[24px]" />
             </button>
+
             <button
+              type="button"
               onClick={() => swiperRef.current?.slideNext()}
-              className="bg-white p-3 rounded-full border-2 border-secondary shadow-sm shadow-[#0000004D] transition cursor-pointer"
+              aria-label="Next recipes"
+              className="cursor-pointer rounded-full border-2 border-secondary bg-white p-3 shadow-sm shadow-[#0000004D] transition hover:shadow-md"
             >
               <IoIosArrowForward className="text-[18px] md:text-[24px]" />
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -39,7 +39,7 @@ export default function WhatIsShahiking() {
             </p>
             <Link
               href="/"
-              className="relative z-10 bg-secondary text-primary border border-primary font-medium px-8 py-2 rounded-full text-[16px] hover:bg-primary hover:text-secondary hover:border hover:border-secondary duration-500 cursor-pointer"
+              className="relative z-10 bg-secondary text-primary border border-primary font-medium px-8 py-2 rounded-full text-sm md:text-base hover:bg-primary hover:text-secondary hover:border hover:border-secondary duration-500 cursor-pointer"
             >
               Read More
             </Link>

@@ -1,52 +1,48 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, detailHref = "/product" }) {
   if (!product) return null;
 
   return (
-    <div className="bg-secondary rounded-[40px] shadow-sm h-full min-h-114 flex flex-col group transition-all duration-300 hover:border-[#9b7418] hover:shadow-lg hover:shadow-primary cursor-pointer">
-      {/* Image */}
-      <div className="overflow-hidden rounded-t-[40px] border-2 border-secondary shadow-sm">
-        {product?.img && (
+    <article className="group flex h-full min-h-125 flex-col overflow-hidden rounded-[40px] bg-secondary shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-primary">
+
+      <div className="relative h-75 w-full shrink-0 overflow-hidden rounded-t-[40px] border-2 border-secondary shadow-sm sm:h-80 lg:h-75 xl:h-80 2xl:h-85">
+        {product.img && (
           <Image
             src={product.img}
-            width={534}
-            height={280}
-            alt={product.name}
-            className="w-full h-72 object-cover rounded-t-[40px] shadow-sm group-hover:scale-110 transition-transform duration-500 cursor-pointer"
+            alt={product.name || "Product image"}
+            fill
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+            className="rounded-t-[38px] object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
       </div>
-      {/* Content */}
-      <div className="p-3 xl:p-5 border-2 border-secondary inset-shadow-sm inset-shadow-[#BABABA40] rounded-b-[40px] flex flex-col flex-1">
-        <div className="flex flex-col flex-1">
-          {/* Title */}
+
+      <div className="flex flex-1 flex-col rounded-b-[40px] border-2 border-secondary p-4 inset-shadow-sm inset-shadow-[#BABABA40] sm:p-5">
+
+        <div className="flex-1">
           <h3 className="body-md font-heading font-semibold text-primary">
-            {product?.name}
+            {product.name}
           </h3>
 
-          {/* Description */}
-          <p className="text-black mt-1">{product?.desc}</p>
-        </div>
-
-        <div className="flex justify-between items-center mt-5">
-          {/* Price */}
-          {/* <p className="text-[20px] lg:text-[24px] font-bold text-primary">
-            ₹{product?.price}
-          </p> */}
-
-          {/* Button */}
-          {product && (
-            <Link
-              href={`/product`}
-              className="bg-primary text-secondary body-sm text-center border border-primary font-medium py-2 px-7 rounded-full hover:bg-secondary hover:text-primary duration-500"
-            >
-              View Details
-            </Link>
+          {product.desc && (
+            <p className="mt-2 text-black">
+              {product.desc}
+            </p>
           )}
         </div>
+
+        {/* Button */}
+        <div className="mt-2 lg:mt-6">
+          <Link
+            href={detailHref}
+            className="inline-flex items-center justify-center rounded-full border border-primary bg-primary px-7 py-2.5 body-sm font-medium text-secondary transition-colors duration-300 hover:bg-secondary hover:text-primary"
+          >
+            View Details
+          </Link>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
