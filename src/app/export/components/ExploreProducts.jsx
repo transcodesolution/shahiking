@@ -2,11 +2,37 @@
 import { exportCategories, productsData } from "@/data/export/categories";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { FaArrowRightLong } from "react-icons/fa6";
 
+const ACTIVE_CATEGORY_STORAGE_KEY = "export-explore-active-category";
+const ACTIVE_CATEGORY_EVENT = "export-explore-active-category-change";
+
+const getActiveCategorySnapshot = () => {
+  const savedCategory = window.sessionStorage.getItem(ACTIVE_CATEGORY_STORAGE_KEY);
+  return exportCategories.some((category) => category.id === savedCategory)
+    ? savedCategory
+    : "nuts";
+};
+
+const getServerActiveCategorySnapshot = () => "nuts";
+
+const subscribeToActiveCategory = (onChange) => {
+  window.addEventListener(ACTIVE_CATEGORY_EVENT, onChange);
+  return () => window.removeEventListener(ACTIVE_CATEGORY_EVENT, onChange);
+};
+
+const saveActiveCategory = (categoryId) => {
+  window.sessionStorage.setItem(ACTIVE_CATEGORY_STORAGE_KEY, categoryId);
+  window.dispatchEvent(new Event(ACTIVE_CATEGORY_EVENT));
+};
+
 export default function ExploreProducts() {
-  const [activeCategory, setActiveCategory] = useState("nuts");
+  const activeCategory = useSyncExternalStore(
+    subscribeToActiveCategory,
+    getActiveCategorySnapshot,
+    getServerActiveCategorySnapshot,
+  );
   const timerRef = useRef(null);
 
   const startAutoSwitch = useCallback(() => {
@@ -15,7 +41,8 @@ export default function ExploreProducts() {
     }
 
     timerRef.current = setInterval(() => {
-      setActiveCategory((prev) => (prev === "nuts" ? "spices" : "nuts"));
+      const currentCategory = getActiveCategorySnapshot();
+      saveActiveCategory(currentCategory === "nuts" ? "spices" : "nuts");
     }, 4000);
   }, []);
 
@@ -30,7 +57,7 @@ export default function ExploreProducts() {
   }, [startAutoSwitch]);
 
   const handleCategoryClick = (categoryId) => {
-    setActiveCategory(categoryId);
+    saveActiveCategory(categoryId);
     startAutoSwitch();
   };
 
@@ -73,7 +100,7 @@ export default function ExploreProducts() {
             <span className="text-black">Explore</span> Products
           </h2>
           <p className="text-[#7C7C7E] body-md text-center mb-3">
-            Premium foods for everyday goodness.
+            Quality Indian Food Products for Global Markets. 
           </p>
         </div>
         <div>
@@ -186,7 +213,7 @@ export default function ExploreProducts() {
           {/* See All Products */}
           <div className="mt-8 text-center">
             <Link
-              href="/export/products"
+              href={`/export/products?exploreCategory=${activeCategory}`}
               className="inline-flex items-center gap-2 body-sm font-medium text-[#89630B] underline underline-offset-4 transition-colors"
             >
               See All Products

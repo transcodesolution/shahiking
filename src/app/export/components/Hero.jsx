@@ -91,7 +91,7 @@ export default function Hero() {
                       href="/export/products"
                       className="mt-6 inline-flex w-full max-w-59 items-center justify-center gap-2 rounded-[20px] bg-primary px-4  py-2 md:py-3 text-base font-medium text-secondary transition duration-300 hover:border hover:border-primary hover:bg-secondary hover:text-primary md:mt-8"
                     >
-                      Explore Spices
+                      Explore Products
                       <FaArrowRightLong />
                     </a>
                   </div>
@@ -100,13 +100,17 @@ export default function Hero() {
 
               {/* Second Slide Title */}
               {!slide.showContent && (
-                <div className="page-container absolute inset-x-0 top-[40%] z-10 flex justify-center sm:top-[15%] md:top-[25%]">
+                <div className="page-container absolute inset-x-0 top-[35%] z-10 flex flex-col items-center sm:top-[15%] md:top-[25%]">
                   <h2 className="hero-heading text-center font-bold uppercase leading-[1.15] text-black">
                     From <span className="text-primary">India</span> To
-                    <span className="block"> 
-                       the <span className="text-primary">World</span>
+                    <span className="block">
+                      the <span className="text-primary">World</span>
                     </span>
                   </h2>
+
+                  <p className="mt-4 max-w-3xl text-center text-base font-medium leading-relaxed text-black sm:text-lg md:text-xl lg:text-2xl">
+                    Connecting Global Markets with Quality Indian Agricultural Products.
+                  </p>
                 </div>
               )}
             </div>

@@ -11,6 +11,10 @@ import { exportMakhanaProducts } from "@/data/export/categories";
 const SITE_URL = "https://shahiking.in";
 const PRODUCT_NOT_FOUND_TITLE = "Product Not Found | Shahiking Export";
 const DEFAULT_CATEGORY = "Export Products";
+const PRODUCT_SLUG_ALIASES = {
+  "chat-masala-makhana": "chat-masala",
+  "mint-pudina-makhana": "mint-pudina",
+};
 
 const findProductById = (products, id) =>
   products.find(
@@ -20,7 +24,9 @@ const findProductById = (products, id) =>
 
 const getExportProduct = (id) =>
   findProductById(exportCatalogProducts, id) ||
-  findProductById(exportMakhanaProducts, id);
+  findProductById(exportMakhanaProducts, id) ||
+  findProductById(exportCatalogProducts, PRODUCT_SLUG_ALIASES[id]) ||
+  findProductById(exportMakhanaProducts, PRODUCT_SLUG_ALIASES[id]);
 
 const getProductDescription = (product) =>
   product.description ||

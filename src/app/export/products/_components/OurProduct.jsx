@@ -19,6 +19,7 @@ export default function OurProduct() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const listingQuery = searchParams.toString();
+  const exploreCategory = searchParams.get("exploreCategory");
   const requestedPage = Number(searchParams.get("page")) || 1;
   const [wishlist, setWishlist] = useState([]);
   const [isChecked, setIsChecked] = useState([]);
@@ -28,11 +29,20 @@ export default function OurProduct() {
   const filteredProducts = products.filter((item) => {
     const term = search.trim().toLowerCase();
     const categories = Array.isArray(item.category) ? item.category : [item.category];
+    const isNutProduct = matchesProductCategory(item, ["Fox Nuts (Makhana)"]);
+    const matchesExploreCategory =
+      exploreCategory === "nuts"
+        ? isNutProduct
+        : exploreCategory === "spices"
+          ? !isNutProduct
+          : exploreCategory === "coming"
+            ? false
+            : true;
     const matchesCategory = matchesProductCategory(item, isChecked);
     const matchesQuantity = !selectedQuantity ||
       (Array.isArray(item.quantity) ? item.quantity.includes(selectedQuantity) : item.quantity === selectedQuantity);
     return (!term || `${item.name} ${categories.join(" ")}`.toLowerCase().includes(term)) &&
-      matchesCategory && (!isStock || item.availability === isStock) && matchesQuantity;
+      matchesExploreCategory && matchesCategory && (!isStock || item.availability === isStock) && matchesQuantity;
   });
 
   const itemsPerPage = 12;

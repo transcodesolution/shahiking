@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,7 +10,16 @@ import { LuFileText } from "react-icons/lu";
 import { IoIosArrowDown } from "react-icons/io";
 
 import { WhatsAppIcon } from "@/components/common/WhatsAppFloat";
+import CustomSelect from "@/components/common/CustomSelect";
 import { getProductSpecification } from "@/data/productSpecifications";
+import {
+  getMakhanaProductDetails,
+  makhanaPackagingOptions,
+  makhanaQualityGrades,
+  makhanaSizes,
+  makhanaVarieties,
+} from "@/data/export/makhana";
+import MakhanaQuoteForm from "./MakhanaQuoteForm";
 
 const FALLBACK_IMAGE = "/Image/product/export/product-export-hero.webp";
 const WHATSAPP_NUMBER = "917435917404";
@@ -58,7 +67,21 @@ const getGalleryImages = (product) => {
   return validImages.length > 0 ? validImages : [FALLBACK_IMAGE];
 };
 
-const getInfoCards = (spec) => [
+const getInfoCards = (spec, makhanaDetails, displayName) => {
+  if (makhanaDetails) {
+    return [
+      { label: "Product Name", value: displayName },
+      { label: "Product Category", value: "Fox Nuts (Makhana)" },
+      { label: "HSN Code", value: displaySpecValue(spec.hsnCode) },
+      { label: "Shelf Life", value: "12 Months" },
+      { label: "Quality Grade", options: makhanaQualityGrades },
+      { label: "Variety", options: makhanaVarieties },
+      { label: "Available Makhana Sizes", options: makhanaSizes },
+      { label: "Packaging Options", options: makhanaPackagingOptions },
+    ];
+  }
+
+  return [
     { label: "Product Name", value: displaySpecValue(spec.name) },
     { label: "Product Category", value: displaySpecValue(spec.category) },
     { label: "HSN Code", value: displaySpecValue(spec.hsnCode) },
@@ -68,8 +91,23 @@ const getInfoCards = (spec) => [
     { label: "SKUs", value: displaySpecValue(spec.skus) },
     { label: "Packaging Option", value: displaySpecValue(spec.packagingOption) },
   ];
+};
 
-const getAccordionItems = (spec) =>
+const getAccordionItems = (spec, makhanaDetails, product) =>
+  makhanaDetails
+    ? [
+        {
+          key: "description",
+          title: "Description",
+          content: makhanaDetails.sections.description || spec.description || product.description,
+        },
+        { key: "container-capacity", title: "Container capacity", content: makhanaDetails.sections.containerCapacity },
+        { key: "cultivation-type", title: "Cultivation Type", content: makhanaDetails.sections.cultivationType },
+        { key: "packaging-solutions", title: "Packaging Solutions", content: makhanaDetails.sections.packagingSolutions },
+        { key: "health-benefits", title: "Health Benefits", content: makhanaDetails.sections.healthBenefits },
+        { key: "storage-tips", title: "Storage Tips", content: makhanaDetails.sections.storageTips },
+      ]
+    :
   [
     {
       key: "description",
@@ -103,13 +141,16 @@ const getAccordionItems = (spec) =>
     },
   ];
 
-const getProductInfoCard = (
+function ProductInfoCard({
   card,
   isTruncated,
   activeTooltip,
-  infoValueRefs,
+  setInfoValueRef,
   setActiveTooltip,
-) => {
+  selectedOptions,
+  setSelectedOptions,
+}) {
+  const [isSelectOpen, setIsSelectOpen] = useState(false);
   const tooltipOpen = isTruncated && activeTooltip === card.label;
   const tooltipId = `export-info-${card.label
     .toLowerCase()
@@ -117,8 +158,11 @@ const getProductInfoCard = (
 
   return (
     <div
-      key={card.label}
-      className="relative flex h-full items-center gap-2.5 p-3 rounded-xl border border-stroke bg-white"
+      className={`relative flex h-full items-center gap-2.5 p-3 rounded-xl border bg-white transition-colors duration-200 ${
+        isSelectOpen
+          ? "z-30 border-primary/50 shadow-sm"
+          : "border-stroke"
+      }`}
     >
       <LuFileText className="w-6 h-6 text-primary shrink-0" />
 
@@ -127,7 +171,20 @@ const getProductInfoCard = (
           {card.label}
         </span>
 
-        {isTruncated ? (
+        {card.options ? (
+          <CustomSelect
+            ariaLabel={card.label}
+            value={selectedOptions[card.label] || ""}
+            options={card.options}
+            onOpenChange={setIsSelectOpen}
+            onChange={(nextValue) =>
+              setSelectedOptions((current) => ({
+                ...current,
+                [card.label]: nextValue,
+              }))
+            }
+          />
+        ) : isTruncated ? (
           <button
             type="button"
             title={String(card.value)}
@@ -147,8 +204,7 @@ const getProductInfoCard = (
           >
             <span
               ref={(element) => {
-                if (element) infoValueRefs.current.set(card.label, element);
-                else infoValueRefs.current.delete(card.label);
+                setInfoValueRef(card.label, element);
               }}
               className="block text-xs sm:text-sm font-medium text-[#0E0E0E] truncate"
             >
@@ -158,8 +214,7 @@ const getProductInfoCard = (
         ) : (
           <span
             ref={(element) => {
-              if (element) infoValueRefs.current.set(card.label, element);
-              else infoValueRefs.current.delete(card.label);
+              setInfoValueRef(card.label, element);
             }}
             className="block text-xs sm:text-sm font-medium text-[#0E0E0E] truncate"
           >
@@ -182,7 +237,7 @@ const getProductInfoCard = (
       </div>
     </div>
   );
-};
+}
 
 export default function ExportProductHero({
   product,
@@ -193,7 +248,14 @@ export default function ExportProductHero({
   const [openAccordion, setOpenAccordion] = useState("description");
   const [activeInfoTooltip, setActiveInfoTooltip] = useState(null);
   const [truncatedInfoValues, setTruncatedInfoValues] = useState({});
+  const [selectedMakhanaOptions, setSelectedMakhanaOptions] = useState({});
+  const [isQuoteFormOpen, setIsQuoteFormOpen] = useState(false);
   const infoValueRefs = useRef(new Map());
+
+  const setInfoValueRef = useCallback((label, element) => {
+    if (element) infoValueRefs.current.set(label, element);
+    else infoValueRefs.current.delete(label);
+  }, []);
 
   useEffect(() => {
     const measureValues = () => {
@@ -227,41 +289,77 @@ export default function ExportProductHero({
   if (!product) return null;
 
   const spec = getProductSpecification(product) || {};
+  const makhanaDetails = getMakhanaProductDetails(product);
+  const displayName = makhanaDetails?.name || product.name;
   const galleryImages = getGalleryImages(product);
 
   const activeImage =
     galleryImages[activeImageIndex] || galleryImages[0];
 
   const shortDescription =
+    makhanaDetails?.subheading ||
     spec.description ||
     product.description ||
     getFallbackProductDescription(product, spec);
 
-  const infoCards = getInfoCards(spec);
-  const accordionItems = getAccordionItems(spec);
+  const infoCards = getInfoCards(spec, makhanaDetails, displayName);
+  const accordionItems = getAccordionItems(spec, makhanaDetails, product);
+  const closeQuoteForm = () => setIsQuoteFormOpen(false);
 
   const toggleAccordion = (key) => {
     setOpenAccordion((previous) => (previous === key ? null : key));
   };
 
   const emailSubject = encodeURIComponent(
-    `Quote Request: ${product.name}`,
+    `Quote Request: ${displayName}`,
   );
 
   const emailBody = encodeURIComponent(
-    `Hi ShahiKing,\n\nI would like to request an export quotation for ${product.name}.\nQuantity:\nPackaging:\nDestination:`,
+    `Hi ShahiKing,\n\nI would like to request an export quotation for ${displayName}.\nQuantity:\nPackaging:\nDestination:`,
   );
 
   const emailInquiryUrl = `mailto:${EXPORT_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
 
   const whatsappMessage = encodeURIComponent(
-    `Hello ShahiKing! I am interested in an export inquiry for ${product.name}.`,
+    `Hello ShahiKing! I am interested in an export inquiry for ${displayName}.`,
   );
 
   const whatsappInquiryUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
 
+  const accordionSections = accordionItems.length > 0 && (
+    <div className="mt-8 border-t border-[#E5E5E5] divide-y divide-[#E5E5E5]">
+      {accordionItems.map((item) => {
+        const isOpen = openAccordion === item.key;
+        const panelId = `${accordionId}-${item.key}`;
+
+        return (
+          <div key={item.key} className="py-1">
+            <button
+              type="button"
+              onClick={() => toggleAccordion(item.key)}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              className="group flex w-full cursor-pointer items-center justify-between py-3.5 text-left transition-colors"
+            >
+              <span className={`text-base font-semibold transition-colors sm:text-2xl ${isOpen ? "text-primary" : "text-[#0E0E0E] group-hover:text-primary"}`}>
+                {item.title}
+              </span>
+              <IoIosArrowDown
+                aria-hidden="true"
+                className={`h-5 w-5 text-[#0E0E0E] transition-transform duration-200 ${isOpen ? "rotate-180 text-primary" : "rotate-0"}`}
+              />
+            </button>
+            <div id={panelId} hidden={!isOpen} className="pr-2 pb-4 text-xs text-[#0E0E0E] sm:text-base">
+              {item.content}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+
   return (
-    <div className="overflow-hidden bg-[#F6F6F6] pt-4 sm:pt-5 lg:pt-6 pb-8 sm:pb-12">
+    <div className="overflow-x-clip bg-[#F6F6F6] pt-4 sm:pt-5 lg:pt-6 pb-8 sm:pb-12">
       <div className="page-container">
 
         {/* Breadcrumb */}
@@ -303,7 +401,7 @@ export default function ExportProductHero({
               className="font-semibold text-[#0E0E0E] truncate max-w-xs sm:max-w-md"
               aria-current="page"
             >
-              {product.name}
+              {displayName}
             </li>
           </ol>
         </nav>
@@ -318,7 +416,7 @@ export default function ExportProductHero({
             <div className="relative w-full aspect-square max-w-135 rounded-2xl sm:rounded-3xl bg-white border border-stroke p-6 sm:p-8 flex items-center justify-center shadow-xs overflow-hidden">
               <Image
                 src={activeImage}
-                alt={product.name}
+                alt={displayName}
                 width={425}
                 height={425}
                 priority
@@ -347,7 +445,7 @@ export default function ExportProductHero({
                     >
                       <Image
                         src={image}
-                        alt={`${product.name} thumbnail ${index + 1}`}
+                        alt={`${displayName} thumbnail ${index + 1}`}
                         width={90}
                         height={90}
                         sizes="100px"
@@ -365,11 +463,11 @@ export default function ExportProductHero({
 
             {/* Product Title */}
             <h1 className="hero-heading font-semibold text-primary leading-tight">
-              {product.name}
+              {displayName}
             </h1>
 
             {/* Short Description */}
-            <p className="text-sm sm:text-base text-[#7C7C7E] leading-relaxed mt-2 font-medium line-clamp-2">
+            <p className={`mt-2 text-sm font-medium leading-relaxed text-[#7C7C7E] sm:text-base ${makhanaDetails ? "" : "line-clamp-2"}`}>
               {shortDescription}
             </p>
 
@@ -398,27 +496,42 @@ export default function ExportProductHero({
                 </h3>
 
                 <div className="grid auto-rows-fr grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
-                  {infoCards.map((card) =>
-                    getProductInfoCard(
-                      card,
-                      truncatedInfoValues[card.label] === true,
-                      activeInfoTooltip,
-                      infoValueRefs,
-                      setActiveInfoTooltip,
-                    ),
-                  )}
+                  {infoCards.map((card) => (
+                    <ProductInfoCard
+                      key={card.label}
+                      card={card}
+                      isTruncated={truncatedInfoValues[card.label] === true}
+                      activeTooltip={activeInfoTooltip}
+                      setInfoValueRef={setInfoValueRef}
+                      setActiveTooltip={setActiveInfoTooltip}
+                      selectedOptions={selectedMakhanaOptions}
+                      setSelectedOptions={setSelectedMakhanaOptions}
+                    />
+                  ))}
                 </div>
               </div>
             )}
 
+            {makhanaDetails && accordionSections}
+
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6">
-              <Link
-                href={emailInquiryUrl}
-                className="px-7 py-2.5 rounded-full text-sm sm:text-base font-semibold bg-[#E5E7EB] text-[#0E0E0E] transition-colors cursor-pointer text-center"
-              >
-                Request Quote
-              </Link>
+              {makhanaDetails ? (
+                <button
+                  type="button"
+                  onClick={() => setIsQuoteFormOpen(true)}
+                  className="cursor-pointer rounded-full bg-[#E5E7EB] px-7 py-2.5 text-center text-sm font-semibold text-[#0E0E0E] transition-colors sm:text-base"
+                >
+                  Request Quote
+                </button>
+              ) : (
+                <Link
+                  href={emailInquiryUrl}
+                  className="cursor-pointer rounded-full bg-[#E5E7EB] px-7 py-2.5 text-center text-sm font-semibold text-[#0E0E0E] transition-colors sm:text-base"
+                >
+                  Request Quote
+                </Link>
+              )}
 
               <Link
                 href={whatsappInquiryUrl}
@@ -432,7 +545,7 @@ export default function ExportProductHero({
             </div>
 
             {/* Export Product Accordions */}
-            {accordionItems.length > 0 && (
+            {!makhanaDetails && accordionItems.length > 0 && (
               <div className="mt-8 border-t border-[#E5E5E5] divide-y divide-[#E5E5E5]">
                 {accordionItems.map((item) => {
                   const isOpen = openAccordion === item.key;
@@ -480,6 +593,9 @@ export default function ExportProductHero({
           </div>
         </div>
       </div>
+      {isQuoteFormOpen && makhanaDetails && (
+        <MakhanaQuoteForm productName={displayName} onClose={closeQuoteForm} />
+      )}
     </div>
   );
 }

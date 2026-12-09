@@ -588,7 +588,7 @@ export const exportCatalogProducts = [
 
   {
     "id": 44,
-    "name": "Himalayan Salted",
+    "name": "Himalayan Salt Makhana",
     "slug": "himalayan-salted",
     "category": "Fox Nuts (Makhana)",
     "description": "100% Natural Fox Nuts for a Light & Healthy Crunch.",
@@ -604,7 +604,7 @@ export const exportCatalogProducts = [
   },
   {
     "id": 47,
-    "name": "Chat Masala",
+    "name": "Chaat Masala Makhana",
     "slug": "chat-masala",
     "category": "Fox Nuts (Makhana)",
     "description": "Chat Masala Fox Nuts with a Tangy & Savoury Twist.",
@@ -612,7 +612,7 @@ export const exportCatalogProducts = [
   },
   {
     "id": 48,
-    "name": "Cheesy Masala",
+    "name": "Cheesy Masala Makhana",
     "slug": "cheesy-masala",
     "category": "Fox Nuts (Makhana)",
     "description": "Light & crunchy healthy snack, perfect for roasting and daily nutrition.",
@@ -620,7 +620,7 @@ export const exportCatalogProducts = [
   },
   {
     "id": 49,
-    "name": "Cream & Onion",
+    "name": "Cream & Onion Makhana",
     "slug": "cream-and-onion",
     "category": "Fox Nuts (Makhana)",
     "description": "Cream & Onion Fox Nuts with a Smooth & Savoury Crunch.",
@@ -628,7 +628,7 @@ export const exportCatalogProducts = [
   },
   {
     "id": 50,
-    "name": "Mint Pudina",
+    "name": "Mint Pudina Makhana",
     "slug": "mint-pudina",
     "category": "Fox Nuts (Makhana)",
     "description": "Refreshing Mint Fox Nuts with a Crisp & Savoury Crunch.",
@@ -636,7 +636,7 @@ export const exportCatalogProducts = [
   },
   {
     "id": 51,
-    "name": "Pepper Punch",
+    "name": "Pepper Punch Makhana",
     "slug": "pepper-punch",
     "category": "Fox Nuts (Makhana)",
     "description": "Pepper Fox Nuts with a Bold & Spicy Crunch.",
@@ -644,7 +644,7 @@ export const exportCatalogProducts = [
   },
   {
     "id": 51,
-    "name": "Himalayan Fox Nuts ",
+    "name": "Premium Raw Makhana",
     "slug": "himalayan-fox-nuts",
     "category": "Fox Nuts (Makhana)",
     "description": "Himalayan Salted Fox Nuts for a Light & Satisfying Crunch.",
