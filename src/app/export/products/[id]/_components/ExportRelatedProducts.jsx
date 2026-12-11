@@ -3,7 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 
-import { exportCatalogProducts } from "@/data/export/products";
+import {
+  exportCatalogProducts,
+  getExportProductPath,
+} from "@/data/export/products";
 import { exportMakhanaProducts } from "@/data/export/categories";
 
 const normalizeCategory = (category) => {
@@ -84,7 +87,7 @@ export default function ExportRelatedProducts({
           {displayItems.map((item) => (
             <Link
               key={item.slug}
-              href={`/export/products/${item.slug}`}
+              href={getExportProductPath(item)}
               className="group flex h-full flex-col bg-white rounded-[18px] overflow-hidden transition-all duration-300 hover:shadow-lg border border-[#C0C0C0] hover:border-primary"
             >
               {/* Product Image */}

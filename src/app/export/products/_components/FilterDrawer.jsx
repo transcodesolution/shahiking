@@ -2,13 +2,11 @@
 import React, { useState } from "react";
 import { IoIosArrowDown, IoMdClose } from "react-icons/io";
 import FilterOption from "./FilterOption";
-import { availability, productCategories, quantity } from "@/data/export/filters";
+import { productCategories, quantity } from "@/data/export/filters";
 
 export default function FilterDrawer({
   isChecked,
   setIsChecked,
-  isStock,
-  setIsStock,
   selectedQuantity,
   setSelectedQuantity,
   isOpen,
@@ -16,7 +14,6 @@ export default function FilterDrawer({
   onClear,
 }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isQuantityOpen, setIsQuantityOpen] = useState(false);
 
   return (
@@ -73,37 +70,6 @@ export default function FilterDrawer({
                         : [...prev, cat.name],
                     );
                    onClose(); 
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="border-t border-[#D2D2D2] p-4">
-          <button
-            onClick={() => setIsModalOpen(!isModalOpen)}
-            className="font-semibold mb-2 text-primary flex justify-between items-center w-full cursor-pointer"
-          >
-            Availability
-            <span
-              className={`text-[24px] transition-transform duration-300 ${
-                isModalOpen ? "rotate-180" : ""
-              }`}
-            >
-              <IoIosArrowDown />
-            </span>
-          </button>
-          {isModalOpen && (
-            <div className="mt-2">
-              {availability.map((item) => (
-                <FilterOption
-                  key={item.id}
-                  label={item.name}
-                  value={item.name}
-                  checked={isStock === item.name}
-                  onChange={() => { setIsStock(isStock === item.name ? "" : item.name);
-                    onClose();
                   }}
                 />
               ))}

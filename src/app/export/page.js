@@ -5,10 +5,8 @@ import PackagingOptions from "./components/PackagingOptions";
 import CustomProductSolution from "./components/CustomProductSolution";
 import GlobalMarkets from "./components/GlobalMarkets";
 import OurExportProcess from "./components/OurExportProcess";
-import GetInTouch from "./components/GetInTouch";
 import GlobalDeliveryPartner from "./components/GlobalDeliveryPartner";
 import ExploreProducts from "./components/ExploreProducts";
-import RealStories from "./components/RealStories";
 import Testimonial from "./components/Testimonial";
 
 export default function page() {
@@ -23,7 +21,6 @@ export default function page() {
        <GlobalMarkets />
        <GlobalDeliveryPartner />
        <OurExportProcess />
-       <RealStories />
        <Testimonial />
        {/* <GetInTouch /> */}
     </React.Fragment>

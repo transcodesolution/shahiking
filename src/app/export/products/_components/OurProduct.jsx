@@ -9,9 +9,30 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   exportCatalogProducts as products,
-  exportMakhanaSlugs as makhanaSlugs,
+  getExportProductPath,
 } from "@/data/export/products";
+import { getProductSpecification } from "@/data/productSpecifications";
 import { matchesProductCategory } from "@/data/ui/productCategories";
+
+const getSupportedQuantities = (product) => {
+  const quantities = new Set(
+    Array.isArray(product.quantity)
+      ? product.quantity
+      : product.quantity
+        ? [product.quantity]
+        : [],
+  );
+
+  const spec = getProductSpecification(product);
+  if (typeof spec?.skus === "string") {
+    const skuMatches = spec.skus.match(/\d[\d,]*\s*kg/gi) || [];
+    skuMatches.forEach((match) =>
+      quantities.add(match.replace(/\s+/g, " ").trim()),
+    );
+  }
+
+  return Array.from(quantities);
+};
 
 export default function OurProduct() {
   const [search, setSearch] = useState("");
@@ -23,7 +44,6 @@ export default function OurProduct() {
   const requestedPage = Number(searchParams.get("page")) || 1;
   const [wishlist, setWishlist] = useState([]);
   const [isChecked, setIsChecked] = useState([]);
-  const [isStock, setIsStock] = useState(null);
   const [selectedQuantity, setSelectedQuantity] = useState("");
 
   const filteredProducts = products.filter((item) => {
@@ -39,10 +59,11 @@ export default function OurProduct() {
             ? false
             : true;
     const matchesCategory = matchesProductCategory(item, isChecked);
-    const matchesQuantity = !selectedQuantity ||
-      (Array.isArray(item.quantity) ? item.quantity.includes(selectedQuantity) : item.quantity === selectedQuantity);
+    const matchesQuantity =
+      !selectedQuantity ||
+      getSupportedQuantities(item).includes(selectedQuantity);
     return (!term || `${item.name} ${categories.join(" ")}`.toLowerCase().includes(term)) &&
-      matchesExploreCategory && matchesCategory && (!isStock || item.availability === isStock) && matchesQuantity;
+      matchesExploreCategory && matchesCategory && matchesQuantity;
   });
 
   const itemsPerPage = 12;
@@ -61,7 +82,7 @@ export default function OurProduct() {
     setActivePage(1);
   };
   const clearFilters = () => {
-    setSearch(""); setIsChecked([]); setIsStock(null); setSelectedQuantity(""); setActivePage(1);
+    setSearch(""); setIsChecked([]); setSelectedQuantity(""); setActivePage(1);
   };
 
   return (
@@ -70,7 +91,7 @@ export default function OurProduct() {
       <div className="page-container py-4 lg:py-5">
         <div className="flex flex-col gap-5 lg:flex-row lg:gap-[3.4%]">
           <aside className="w-full shrink-0 lg:w-[27%]">
-            <FilterSidebar onClear={clearFilters} isChecked={isChecked} setIsChecked={updateFilter(setIsChecked)} isStock={isStock} setIsStock={updateFilter(setIsStock)}
+            <FilterSidebar onClear={clearFilters} isChecked={isChecked} setIsChecked={updateFilter(setIsChecked)}
               selectedQuantity={selectedQuantity} setSelectedQuantity={updateFilter(setSelectedQuantity)} />
           </aside>
           <div className="min-w-0 flex-1">
@@ -85,7 +106,7 @@ export default function OurProduct() {
               </div>
               <div className="grid grid-cols-2 gap-3 p-4 sm:gap-5 sm:p-5 md:grid-cols-3 md:gap-5 md:p-6 xl:grid-cols-4 xl:gap-5 xl:p-6">
                 {currentProducts.map((item) => (
-                  <Link key={`${item.id}-${item.slug}`} href={`/export/products/${item.slug}${listingQuery ? `?${listingQuery}` : ""}`} className="min-w-0">
+                  <Link key={`${item.id}-${item.slug}`} href={`${getExportProductPath(item)}${listingQuery ? `?${listingQuery}` : ""}`} className="min-w-0">
                     <ProductCard item={item} isWishlisted={wishlist.includes(item.id)}
                       onWishlistToggle={() => setWishlist((prev) => prev.includes(item.id) ? prev.filter((id) => id !== item.id) : [...prev, item.id])} />
                   </Link>

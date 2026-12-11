@@ -68,8 +68,8 @@ export default function Footer() {
                 className="object-contain"
               />
               <p className="mt-4 body-md text-primary font-medium">
-                India&apos;s premium plant-based protein destination. We bring
-                royalty to your table without compromising your health.
+                Premium Makhana, Spices &amp; Indian Agricultural Products for
+                Global Markets.
               </p>
             </div>
             <div className="col-span-2 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-2 md:gap-10">
@@ -88,7 +88,7 @@ export default function Footer() {
                     href="/product"
                     className="text-primary font-medium hover:text-shadow-sm/30 hover:text-shadow-primary transition-transform duration-700 cursor-pointer"
                   >
-                    Product
+                    Products
                   </Link>
                   <Link
                     href="/export"
@@ -214,7 +214,8 @@ export default function Footer() {
                 Newsletter
               </h2>
               <p className="pt-2 text-primary text-[14px] md:text-[18px] font-medium w-full max-w-92.5">
-                Subscribe for loyal recipes and exclusive offers.
+                Stay Updated with Our Products, Business Insights &amp; Latest
+                Offers.
               </p>
               <form onSubmit={handleJoin}>
                 <div className="bg-[#D9D9D9] rounded-3xl flex justify-between items-center mt-5">

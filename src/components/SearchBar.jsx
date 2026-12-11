@@ -3,7 +3,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import { BiSearchAlt } from "react-icons/bi";
 import { products } from "../data/buy/products";
-import { exportCatalogProducts } from "../data/export/products";
+import {
+  exportCatalogProducts,
+  getExportProductPath,
+} from "../data/export/products";
 import { usePathname, useRouter } from "next/navigation";
 
 export default function SearchBar({ className = "", onSearch }) {
@@ -103,7 +106,7 @@ export default function SearchBar({ className = "", onSearch }) {
                         if (onSearch) onSearch();
                         router.push(
                           isExport
-                            ? `/export/products/${item.slug}`
+                            ? getExportProductPath(item)
                             : `/product/${item.slug}`,
                         );
                       }}

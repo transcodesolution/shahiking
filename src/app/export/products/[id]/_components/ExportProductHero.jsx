@@ -241,6 +241,8 @@ function ProductInfoCard({
 
 export default function ExportProductHero({
   product,
+  spec: providedSpec = null,
+  disableFallbackDescription = false,
   categoryName = "Export Products",
   categoryHref = "/export/products",
 }) {
@@ -288,7 +290,7 @@ export default function ExportProductHero({
 
   if (!product) return null;
 
-  const spec = getProductSpecification(product) || {};
+  const spec = providedSpec || getProductSpecification(product) || {};
   const makhanaDetails = getMakhanaProductDetails(product);
   const displayName = makhanaDetails?.name || product.name;
   const galleryImages = getGalleryImages(product);
@@ -300,7 +302,7 @@ export default function ExportProductHero({
     makhanaDetails?.subheading ||
     spec.description ||
     product.description ||
-    getFallbackProductDescription(product, spec);
+    (disableFallbackDescription ? "" : getFallbackProductDescription(product, spec));
 
   const infoCards = getInfoCards(spec, makhanaDetails, displayName);
   const accordionItems = getAccordionItems(spec, makhanaDetails, product);
@@ -341,7 +343,7 @@ export default function ExportProductHero({
               aria-controls={panelId}
               className="group flex w-full cursor-pointer items-center justify-between py-3.5 text-left transition-colors"
             >
-              <span className={`text-base font-semibold transition-colors sm:text-2xl ${isOpen ? "text-primary" : "text-[#0E0E0E] group-hover:text-primary"}`}>
+              <span className={`text-base font-semibold transition-colors sm:text-[20px] ${isOpen ? "text-primary" : "text-[#0E0E0E] group-hover:text-primary"}`}>
                 {item.title}
               </span>
               <IoIosArrowDown
@@ -467,9 +469,11 @@ export default function ExportProductHero({
             </h1>
 
             {/* Short Description */}
-            <p className={`mt-2 text-sm font-medium leading-relaxed text-[#7C7C7E] sm:text-base ${makhanaDetails ? "" : "line-clamp-2"}`}>
-              {shortDescription}
-            </p>
+            {shortDescription && (
+              <p className={`mt-2 text-sm font-medium leading-relaxed text-[#7C7C7E] sm:text-base ${makhanaDetails ? "" : "line-clamp-2"}`}>
+                {shortDescription}
+              </p>
+            )}
 
             {/* Quality Badges */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-4">

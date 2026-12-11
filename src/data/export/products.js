@@ -248,36 +248,10 @@ export const exportCatalogProducts = [
     "img": "/Image/product/export/shahi-biryani-masala.webp"
   },
   {
-    "id": 23,
-    "name": "Coriander Cumin ",
-    "slug": "coriander-cumin",
-    "category": "Whole Spices",
-    "availability": "In Stock",
-    "quantity": [
-      "100g"
-    ],
-    "price": 300,
-    "rating": 5,
-    "img": "/Image/product/export/golden-spice-powder.webp"
-  },
-  {
-    "id": 23,
-    "name": "Kashmiri Chilli",
-    "slug": "kashmiri-chilli",
-    "category": "Whole Spices",
-    "availability": "In Stock",
-    "quantity": [
-      "100g"
-    ],
-    "price": 300,
-    "rating": 5,
-    "img": "/Image/product/export/pudina-burst.webp"
-  },
-  {
-    "id": 23,
+    "id": 45,
     "name": "Red Chilli",
     "slug": "red-chilli",
-    "category": "Blended Spices",
+    "category": "Pure Powder Spices",
     "availability": "In Stock",
     "quantity": [
       "100g"
@@ -287,10 +261,10 @@ export const exportCatalogProducts = [
     "img": "/Image/product/export/pudina-burst.webp"
   },
   {
-    "id": 23,
+    "id": 46,
     "name": "Spicy Red Chilli",
     "slug": "spicy-red-chilli",
-    "category": "Blended Spices",
+    "category": "Pure Powder Spices",
     "availability": "In Stock",
     "quantity": [
       "100g"
@@ -300,10 +274,10 @@ export const exportCatalogProducts = [
     "img": "/Image/product/export/pudina-burst.webp"
   },
   {
-    "id": 23,
+    "id": 47,
     "name": "Turmeric Powder",
     "slug": "turmeric-powder",
-    "category": "Blended Spices",
+    "category": "Pure Powder Spices",
     "availability": "In Stock",
     "quantity": [
       "100g"
@@ -658,6 +632,29 @@ export const exportDropdownCategories = [
   { id: "nuts", name: "Nuts & Snacks" },
   { id: "spices", name: "Spices" },
 ];
+
+export const SPICE_CATEGORY_SLUGS = {
+  seasoning: "seasoning",
+  "whole spices": "whole-spices",
+  "blended spices": "blended-spices",
+  "pure powder spices": "powder-spices",
+  "powder spices": "powder-spices",
+  "powder spice": "powder-spices",
+};
+
+export const getExportCategorySlug = (category) => {
+  const value = Array.isArray(category) ? category[0] : category;
+  const normalized = typeof value === "string" ? value.trim().toLowerCase() : "";
+  return SPICE_CATEGORY_SLUGS[normalized] || null;
+};
+
+export const getExportProductPath = (product) => {
+  if (!product?.slug) return "/export/products";
+  const categorySlug = getExportCategorySlug(product.category);
+  return categorySlug
+    ? `/export/products/${categorySlug}/${product.slug}`
+    : `/export/products/${product.slug}`;
+};
 
 const dropdownSpiceSlugs = ["lemon-taste", "chaat-masala", "black-pepper", "chilli-flakes"];
 

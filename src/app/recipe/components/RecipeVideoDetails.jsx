@@ -101,9 +101,8 @@ export default function RecipeVideoDetails({ recipeSlug }) {
       </div>
 
       {/* Title */}
-      <h1 className="hero-heading font-bold leading-tight text-primary">
+      <h1 className="font-heading text-2xl sm:text-[28px] md:text-[32px] xl:text-[48px] font-bold leading-tight text-primary">
         {item.title}
-        {item.title_1 && <span className="block">{item.title_1}</span>}
       </h1>
 
       {/* Description */}

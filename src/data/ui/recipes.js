@@ -72,8 +72,7 @@ export const recipeDetailsData = [
     videoData: [
       {
         video: "/Video/makhana_pizza.mp4",
-        title: "High-Protein",
-        title_1: "Makhana (Foxnuts) Pizza Wreath",
+        title: "High-Protein Makhana (Foxnuts) Pizza Wreath",
         time: 45,
         details:
           "A crisp, savory pizza wreath topped with makhana (foxnuts), fresh vegetables, and herbs for a wholesome snack to share.",

@@ -157,7 +157,20 @@ export default function ExploreProducts() {
             key={activeCategory}
             className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 py-2"
           >
-            {activeProducts.map((product, index) => (
+            {activeProducts.map((product, index) => {
+              const productImage = (
+                <div className="relative h-full w-full max-w-40">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 639px) 160px, 176px"
+                    className="object-contain transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              );
+
+              return (
               <div
                 key={product.slug || product.name}
                 className="animate-card-enter h-full"
@@ -165,20 +178,22 @@ export default function ExploreProducts() {
               >
                 <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-[#C0C0C0] bg-secondary transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                   {/* Product Image */}
-                  <div className="flex h-44 items-center justify-center overflow-hidden bg-[#EAE7E0] p-4 sm:h-48 md:h-66">
-                    <div className="relative h-full w-full max-w-40">
-                      <Image
-                        src={product.image}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 639px) 160px, 176px"
-                        className="object-contain transition-transform duration-500 group-hover:scale-105"
-                      />
+                  {product.slug ? (
+                    <Link
+                      href={`/export/products/${product.slug}`}
+                      aria-label={product.name}
+                      className="flex h-44 items-center justify-center overflow-hidden bg-[#EAE7E0] p-4 sm:h-48 md:h-66"
+                    >
+                      {productImage}
+                    </Link>
+                  ) : (
+                    <div className="flex h-44 items-center justify-center overflow-hidden bg-[#EAE7E0] p-4 sm:h-48 md:h-66">
+                      {productImage}
                     </div>
-                  </div>
+                  )}
                   {/* Product Information */}
                   <div className="flex min-h-33 flex-1 flex-col p-5">
-                    <h3 className="body-md font-semibold text-[#222222]">
+                    <h3 className="body-md font-semibold text-[#0E0E0E]">
                       {product.name}
                     </h3>
 
@@ -207,7 +222,8 @@ export default function ExploreProducts() {
                   </div>
                 </article>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* See All Products */}

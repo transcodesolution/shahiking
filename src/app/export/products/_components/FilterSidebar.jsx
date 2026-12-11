@@ -3,20 +3,17 @@ import { useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import FilterOption from "./FilterOption";
 import FilterDrawer from "./FilterDrawer";
-import { availability, productCategories, quantity } from "@/data/export/filters";
+import { productCategories, quantity } from "@/data/export/filters";
 import { IoOptionsOutline } from "react-icons/io5";
 
 export default function FilterSidebar({
   isChecked,
   setIsChecked,
-  isStock,
-  setIsStock,
   selectedQuantity,
   setSelectedQuantity,
   onClear,
 }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(true);
   const [isQuantityOpen, setIsQuantityOpen] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -44,8 +41,6 @@ export default function FilterSidebar({
           onClose={() => setIsOpen(false)}
           isChecked={isChecked}
           setIsChecked={setIsChecked}
-          isStock={isStock}
-          setIsStock={setIsStock}
           selectedQuantity={selectedQuantity}
           setSelectedQuantity={setSelectedQuantity}
           onClear={onClear}
@@ -91,37 +86,6 @@ export default function FilterSidebar({
                       : [...prev, cat.name],
                   );
                 }}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="border-t border-[#D8D5CC] p-4 hidden lg:block">
-        <button
-          onClick={() => setIsModalOpen(!isModalOpen)}
-          className="font-semibold mb-2 text-primary body-md flex justify-between items-center w-full cursor-pointer"
-        >
-          Availability
-          <span
-            className={`text-[24px] transition-transform duration-300 ${
-              isModalOpen ? "rotate-180" : ""
-            }`}
-          >
-            <IoIosArrowDown />
-          </span>
-        </button>
-        {isModalOpen && (
-          <div className="mt-2">
-            {availability.map((item) => (
-              <FilterOption
-                key={item.id}
-                label={item.name}
-                value={item.name}
-                checked={isStock === item.name}
-                onChange={() =>
-                  setIsStock(isStock === item.name ? "" : item.name)
-                }
               />
             ))}
           </div>
