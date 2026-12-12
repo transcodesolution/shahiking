@@ -2,15 +2,15 @@
 import { makhanaProductOptions } from "@/data/export/makhana";
 
 const MAX_LENGTHS = {
-  productName: 100,
-  fullName: 120,
-  companyName: 160,
-  businessEmail: 254,
-  phone: 30,
+  product_name: 100,
+  user_name: 120,
+  company_name: 160,
+  user_email: 254,
+  user_phone: 30,
   country: 100,
-  quantity: 100,
-  packagingRequirements: 1000,
-  additionalMessage: 2000,
+  required_quantity: 100,
+  packaging_requirements: 1000,
+  additional_message: 2000,
 };
 
 function cleanField(value, maxLength) {
@@ -39,14 +39,14 @@ export async function POST(request) {
   );
 
   const requiredFields = [
-    "productName",
-    "fullName",
-    "companyName",
-    "businessEmail",
-    "phone",
+    "product_name",
+    "user_name",
+    "company_name",
+    "user_email",
+    "user_phone",
     "country",
-    "quantity",
-    "packagingRequirements",
+    "required_quantity",
+    "packaging_requirements",
   ];
 
   if (requiredFields.some((field) => !quote[field])) {
@@ -56,14 +56,14 @@ export async function POST(request) {
     );
   }
 
-  if (!makhanaProductOptions.includes(quote.productName)) {
+  if (!makhanaProductOptions.includes(quote.product_name)) {
     return Response.json(
       { error: "Select a valid Makhana product." },
       { status: 400 },
     );
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(quote.businessEmail)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(quote.user_email)) {
     return Response.json(
       { error: "Enter a valid business email address." },
       { status: 400 },
@@ -87,20 +87,6 @@ export async function POST(request) {
     );
   }
 
-  const message = [
-    "New Makhana export quote request",
-    "",
-    `Product: ${quote.productName}`,
-    `Full Name: ${quote.fullName}`,
-    `Company: ${quote.companyName}`,
-    `Business Email: ${quote.businessEmail}`,
-    `Contact Number: ${quote.phone}`,
-    `Country: ${quote.country}`,
-    `Required Quantity: ${quote.quantity}`,
-    `Packaging Requirements: ${quote.packagingRequirements}`,
-    `Additional Message: ${quote.additionalMessage || "Not provided"}`,
-  ].join("\n");
-
   try {
     const emailResponse = await fetch(
       "https://api.emailjs.com/api/v1.0/email/send",
@@ -114,12 +100,7 @@ export async function POST(request) {
           template_id: templateId,
           user_id: publicKey,
           accessToken: privateKey,
-          template_params: {
-            user_name: quote.fullName,
-            user_email: quote.businessEmail,
-            user_phone: quote.phone,
-            message,
-          },
+          template_params: quote,
         }),
       },
     );

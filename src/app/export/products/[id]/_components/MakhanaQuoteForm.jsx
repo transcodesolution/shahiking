@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import CustomSelect from "@/components/common/CustomSelect";
-import { makhanaProductOptions } from "@/data/export/makhana";
 
 const emptyForm = (productName) => ({
   productName,
@@ -68,7 +66,17 @@ export default function MakhanaQuoteForm({ productName, onClose }) {
       const response = await fetch("/api/export/makhana-quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, businessEmail: email }),
+        body: JSON.stringify({
+          product_name: formData.productName,
+          user_name: formData.fullName,
+          company_name: formData.companyName,
+          user_email: email,
+          user_phone: formData.phone,
+          country: formData.country,
+          required_quantity: formData.quantity,
+          packaging_requirements: formData.packagingRequirements,
+          additional_message: formData.additionalMessage,
+        }),
       });
       const result = await response.json();
 
@@ -125,17 +133,12 @@ export default function MakhanaQuoteForm({ productName, onClose }) {
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Product Name" name="productName">
-            <CustomSelect
+            <input
               id="quote-productName"
               name="productName"
-              variant="form"
               value={formData.productName}
-              options={makhanaProductOptions}
-              required
-              onChange={(nextValue) => {
-                setFormData((current) => ({ ...current, productName: nextValue }));
-                setStatus({ type: "", message: "" });
-              }}
+              readOnly
+              className={`${inputClassName} bg-[#F8F6F0]`}
             />
           </Field>
           <Field label="Full Name" name="fullName">

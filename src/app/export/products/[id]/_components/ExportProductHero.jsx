@@ -20,10 +20,30 @@ import {
   makhanaVarieties,
 } from "@/data/export/makhana";
 import MakhanaQuoteForm from "./MakhanaQuoteForm";
+import ExportQuoteForm from "./ExportQuoteForm";
 
 const FALLBACK_IMAGE = "/Image/product/export/product-export-hero.webp";
 const WHATSAPP_NUMBER = "917435917404";
 const EXPORT_EMAIL = "export@shahiking.in";
+const COMMON_EXPORT_DETAIL_SLUGS = new Set([
+  "cheddar-cheese",
+  "tangy-tomato",
+  "pudina-burst",
+  "pizza-and-pasta",
+  "jain-peri-peri-masala",
+  "peri-peri-masala",
+  "garlic-bread",
+  "tomato-cheese",
+  "lemon-taste",
+  "chaat-masala",
+]);
+const AVAILABLE_PACK_SIZES = [
+  "5 kg",
+  "10 kg",
+  "25 kg",
+  "Custom Packaging (On Request)",
+];
+const PRODUCT_PACKAGING_OPTIONS = ["PP Bags", "Cartons", "Kraft Bags"];
 
 const displaySpecValue = (value) => {
   if (value === null || value === undefined || value === "") return "-";
@@ -67,7 +87,7 @@ const getGalleryImages = (product) => {
   return validImages.length > 0 ? validImages : [FALLBACK_IMAGE];
 };
 
-const getInfoCards = (spec, makhanaDetails, displayName) => {
+const getInfoCards = (spec, makhanaDetails, displayName, useCommonOptions) => {
   if (makhanaDetails) {
     return [
       { label: "Product Name", value: displayName },
@@ -81,7 +101,7 @@ const getInfoCards = (spec, makhanaDetails, displayName) => {
     ];
   }
 
-  return [
+  const cards = [
     { label: "Product Name", value: displaySpecValue(spec.name) },
     { label: "Product Category", value: displaySpecValue(spec.category) },
     { label: "HSN Code", value: displaySpecValue(spec.hsnCode) },
@@ -91,9 +111,24 @@ const getInfoCards = (spec, makhanaDetails, displayName) => {
     { label: "SKUs", value: displaySpecValue(spec.skus) },
     { label: "Packaging Option", value: displaySpecValue(spec.packagingOption) },
   ];
+
+  if (!useCommonOptions) return cards;
+
+  return cards.map((card) => {
+    if (card.label === "SKUs") {
+      return {
+        label: "SKU / Available Pack Sizes",
+        options: AVAILABLE_PACK_SIZES,
+      };
+    }
+    if (card.label === "Packaging Option") {
+      return { label: "Packaging Options", options: PRODUCT_PACKAGING_OPTIONS };
+    }
+    return card;
+  });
 };
 
-const getAccordionItems = (spec, makhanaDetails, product) =>
+const getAccordionItems = (spec, makhanaDetails, product, useCommonOptions) =>
   makhanaDetails
     ? [
         {
@@ -116,7 +151,7 @@ const getAccordionItems = (spec, makhanaDetails, product) =>
     },
     {
       key: "container-capacity",
-      title: "Container capacity",
+      title: useCommonOptions ? "Container Capacity" : "Container capacity",
       content: displaySpecValue(spec.containerCapacity),
     },
     {
@@ -292,6 +327,7 @@ export default function ExportProductHero({
 
   const spec = providedSpec || getProductSpecification(product) || {};
   const makhanaDetails = getMakhanaProductDetails(product);
+  const hasCommonInquiryForm = COMMON_EXPORT_DETAIL_SLUGS.has(product.slug);
   const displayName = makhanaDetails?.name || product.name;
   const galleryImages = getGalleryImages(product);
 
@@ -304,8 +340,18 @@ export default function ExportProductHero({
     product.description ||
     (disableFallbackDescription ? "" : getFallbackProductDescription(product, spec));
 
-  const infoCards = getInfoCards(spec, makhanaDetails, displayName);
-  const accordionItems = getAccordionItems(spec, makhanaDetails, product);
+  const infoCards = getInfoCards(
+    spec,
+    makhanaDetails,
+    displayName,
+    hasCommonInquiryForm,
+  );
+  const accordionItems = getAccordionItems(
+    spec,
+    makhanaDetails,
+    product,
+    hasCommonInquiryForm,
+  );
   const closeQuoteForm = () => setIsQuoteFormOpen(false);
 
   const toggleAccordion = (key) => {
@@ -520,7 +566,7 @@ export default function ExportProductHero({
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6">
-              {makhanaDetails ? (
+              {makhanaDetails || hasCommonInquiryForm ? (
                 <button
                   type="button"
                   onClick={() => setIsQuoteFormOpen(true)}
@@ -599,6 +645,13 @@ export default function ExportProductHero({
       </div>
       {isQuoteFormOpen && makhanaDetails && (
         <MakhanaQuoteForm productName={displayName} onClose={closeQuoteForm} />
+      )}
+      {isQuoteFormOpen && hasCommonInquiryForm && !makhanaDetails && (
+        <ExportQuoteForm
+          productName={displayName}
+          exportEmail={EXPORT_EMAIL}
+          onClose={closeQuoteForm}
+        />
       )}
     </div>
   );
