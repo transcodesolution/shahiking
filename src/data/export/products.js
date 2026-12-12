@@ -648,6 +648,24 @@ export const getExportCategorySlug = (category) => {
   return SPICE_CATEGORY_SLUGS[normalized] || null;
 };
 
+export const getExportCategoryListingPath = (category) => {
+  const value = Array.isArray(category) ? category[0] : category;
+  const categoryName = typeof value === "string" ? value.trim() : "";
+  const normalized = categoryName.toLowerCase();
+  const exploreCategory =
+    ["fox nuts (makhana)", "makhana (foxnuts)", "foxnuts", "fox nuts", "nuts"].includes(
+      normalized,
+    )
+      ? "nuts"
+      : "spices";
+  const query = new URLSearchParams({
+    exploreCategory,
+    category: categoryName,
+  });
+
+  return `/export/products?${query.toString()}`;
+};
+
 export const getExportProductPath = (product) => {
   if (!product?.slug) return "/export/products";
   const categorySlug = getExportCategorySlug(product.category);

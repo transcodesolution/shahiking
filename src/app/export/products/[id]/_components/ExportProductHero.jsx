@@ -13,6 +13,12 @@ import { WhatsAppIcon } from "@/components/common/WhatsAppFloat";
 import CustomSelect from "@/components/common/CustomSelect";
 import { getProductSpecification } from "@/data/productSpecifications";
 import {
+  WHOLE_SPICE_PACK_SIZES,
+  WHOLE_SPICE_QUALITY_GRADES,
+  WHOLE_SPICE_SLUGS,
+  wholeSpiceProductDetails,
+} from "@/data/export/wholeSpices";
+import {
   getMakhanaProductDetails,
   makhanaPackagingOptions,
   makhanaQualityGrades,
@@ -37,12 +43,6 @@ const COMMON_EXPORT_DETAIL_SLUGS = new Set([
   "lemon-taste",
   "chaat-masala",
 ]);
-const AVAILABLE_PACK_SIZES = [
-  "5 kg",
-  "10 kg",
-  "25 kg",
-  "Custom Packaging (On Request)",
-];
 const PRODUCT_PACKAGING_OPTIONS = ["PP Bags", "Cartons", "Kraft Bags"];
 
 const displaySpecValue = (value) => {
@@ -87,7 +87,13 @@ const getGalleryImages = (product) => {
   return validImages.length > 0 ? validImages : [FALLBACK_IMAGE];
 };
 
-const getInfoCards = (spec, makhanaDetails, displayName, useCommonOptions) => {
+const getInfoCards = (
+  spec,
+  makhanaDetails,
+  displayName,
+  useCommonOptions,
+  productSlug,
+) => {
   if (makhanaDetails) {
     return [
       { label: "Product Name", value: displayName },
@@ -112,17 +118,42 @@ const getInfoCards = (spec, makhanaDetails, displayName, useCommonOptions) => {
     { label: "Packaging Option", value: displaySpecValue(spec.packagingOption) },
   ];
 
+  if (spec.qualityGradeOptions) {
+    const gradeCard = cards.find((card) => card.label === "Quality Grade");
+    gradeCard.options = spec.qualityGradeOptions;
+  } else if (WHOLE_SPICE_SLUGS.has(productSlug)) {
+    const gradeCard = cards.find((card) => card.label === "Quality Grade");
+    gradeCard.options = WHOLE_SPICE_QUALITY_GRADES;
+  }
+
+  if (spec.varietyOptions) {
+    const varietyCard = cards.find((card) => card.label === "Variety");
+    varietyCard.options = spec.varietyOptions;
+  }
+
+  if (spec.cultivationTypeOptions) {
+    const varietyCardIndex = cards.findIndex((card) => card.label === "Variety");
+    if (varietyCardIndex >= 0) cards.splice(varietyCardIndex, 1);
+    cards.push({
+      label: "Cultivation Type",
+      options: spec.cultivationTypeOptions,
+    });
+  }
+
   if (!useCommonOptions) return cards;
 
   return cards.map((card) => {
     if (card.label === "SKUs") {
       return {
         label: "SKU / Available Pack Sizes",
-        options: AVAILABLE_PACK_SIZES,
+        options: spec.packSizeOptions || WHOLE_SPICE_PACK_SIZES,
       };
     }
     if (card.label === "Packaging Option") {
-      return { label: "Packaging Options", options: PRODUCT_PACKAGING_OPTIONS };
+      return {
+        label: "Packaging Options",
+        options: spec.packagingOptions || PRODUCT_PACKAGING_OPTIONS,
+      };
     }
     return card;
   });
@@ -325,9 +356,15 @@ export default function ExportProductHero({
 
   if (!product) return null;
 
-  const spec = providedSpec || getProductSpecification(product) || {};
+  const baseSpec = providedSpec || getProductSpecification(product) || {};
+  const spec = {
+    ...baseSpec,
+    ...(wholeSpiceProductDetails[product.slug] || {}),
+  };
   const makhanaDetails = getMakhanaProductDetails(product);
-  const hasCommonInquiryForm = COMMON_EXPORT_DETAIL_SLUGS.has(product.slug);
+  const hasCommonInquiryForm =
+    COMMON_EXPORT_DETAIL_SLUGS.has(product.slug) ||
+    WHOLE_SPICE_SLUGS.has(product.slug);
   const displayName = makhanaDetails?.name || product.name;
   const galleryImages = getGalleryImages(product);
 
@@ -345,6 +382,7 @@ export default function ExportProductHero({
     makhanaDetails,
     displayName,
     hasCommonInquiryForm,
+    product.slug,
   );
   const accordionItems = getAccordionItems(
     spec,
@@ -415,7 +453,7 @@ export default function ExportProductHero({
           <ol className="flex flex-wrap items-center text-xs sm:text-base gap-2">
             <li>
               <Link
-                href="/"
+                href="/export"
                 className="text-[#7C7C7E] hover:text-primary transition-colors font-normal"
               >
                 Home
@@ -631,7 +669,11 @@ export default function ExportProductHero({
                       <div
                         id={panelId}
                         hidden={!isOpen}
-                        className="pb-4 text-xs sm:text-base text-[#0E0E0E] pr-2"
+                        className={`pb-4 text-xs sm:text-base text-[#0E0E0E] pr-2 ${
+                          item.key === "description" && product.slug === "dry-chilli"
+                            ? "whitespace-pre-line"
+                            : ""
+                        }`}
                       >
                         {item.content}
                       </div>

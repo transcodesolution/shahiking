@@ -6,6 +6,7 @@ import Testimonials from "@/components/common/Testimonials";
 
 import {
   exportCatalogProducts,
+  getExportCategoryListingPath,
   getExportCategorySlug,
   getExportProductPath,
 } from "@/data/export/products";
@@ -129,7 +130,6 @@ export function buildExportProductMetadata(id, categorySlug = null) {
 export function renderExportProductDetail({
   id,
   categorySlug = null,
-  searchParams = {},
 }) {
   const product = getExportProduct(id, categorySlug);
 
@@ -138,13 +138,7 @@ export function renderExportProductDetail({
   }
 
   const categoryName = getCategoryName(product.category);
-  const returnQuery = buildReturnQuery(searchParams);
-  const productCategorySlug = getExportCategorySlug(product.category);
-  const categoryHref = returnQuery
-    ? `/export/products?${returnQuery}`
-    : productCategorySlug
-      ? `/export/products/${productCategorySlug}`
-      : "/export/products";
+  const categoryHref = getExportCategoryListingPath(product.category);
 
   return (
     <>

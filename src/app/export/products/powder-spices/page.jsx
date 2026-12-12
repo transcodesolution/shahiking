@@ -1,6 +1,7 @@
 import ExportProductHero from "../[id]/_components/ExportProductHero";
 import ExportRelatedProducts from "../[id]/_components/ExportRelatedProducts";
 import Testimonials from "@/components/common/Testimonials";
+import { getExportCategoryListingPath } from "@/data/export/products";
 
 const SITE_URL = "https://shahiking.in";
 
@@ -59,7 +60,7 @@ export default function PowderSpicesDetailPage() {
         spec={powderSpiceSpec}
         disableFallbackDescription
         categoryName="Powder Spice"
-        categoryHref="/export/products?exploreCategory=spices"
+        categoryHref={getExportCategoryListingPath("Pure Powder Spices")}
       />
 
       <ExportRelatedProducts

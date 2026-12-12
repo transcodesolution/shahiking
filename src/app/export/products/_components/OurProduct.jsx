@@ -43,7 +43,9 @@ export default function OurProduct() {
   const exploreCategory = searchParams.get("exploreCategory");
   const requestedPage = Number(searchParams.get("page")) || 1;
   const [wishlist, setWishlist] = useState([]);
-  const [isChecked, setIsChecked] = useState([]);
+  const [isChecked, setIsChecked] = useState(() =>
+    searchParams.getAll("category"),
+  );
   const [selectedQuantity, setSelectedQuantity] = useState("");
 
   const filteredProducts = products.filter((item) => {
@@ -81,8 +83,25 @@ export default function OurProduct() {
     setter(value);
     setActivePage(1);
   };
+  const updateCategoryFilter = (update) => {
+    const nextCategories =
+      typeof update === "function" ? update(isChecked) : update;
+    setIsChecked(nextCategories);
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("category");
+    nextCategories.forEach((category) => params.append("category", category));
+    params.delete("page");
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  };
   const clearFilters = () => {
-    setSearch(""); setIsChecked([]); setSelectedQuantity(""); setActivePage(1);
+    setSearch(""); setIsChecked([]); setSelectedQuantity("");
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("category");
+    params.delete("page");
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   return (
@@ -91,7 +110,7 @@ export default function OurProduct() {
       <div className="page-container py-4 lg:py-5">
         <div className="flex flex-col gap-5 lg:flex-row lg:gap-[3.4%]">
           <aside className="w-full shrink-0 lg:w-[27%]">
-            <FilterSidebar onClear={clearFilters} isChecked={isChecked} setIsChecked={updateFilter(setIsChecked)}
+            <FilterSidebar onClear={clearFilters} isChecked={isChecked} setIsChecked={updateCategoryFilter}
               selectedQuantity={selectedQuantity} setSelectedQuantity={updateFilter(setSelectedQuantity)} />
           </aside>
           <div className="min-w-0 flex-1">
