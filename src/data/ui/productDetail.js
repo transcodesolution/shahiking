@@ -222,7 +222,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/lemon-taste.webp",
+      "/Image/product/buy/lemon-taste.webp",
       // "/Image/product/buy/lemon-taste-2.webp",
       // "/Image/product/buy/lemon-taste-3.webp",
       // "/Image/product/buy/seasoning-product.webp",
@@ -272,7 +272,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/cheddar-cheese.webp",
+      "/Image/product/buy/cheddar-cheese.webp",
       // "/Image/product/buy/cheddar-cheese-2.webp",
       // "/Image/product/buy/cheddar-cheese-3.webp",
       // "/Image/product/buy/seasoning-product.webp",
@@ -322,7 +322,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/buy//Image/product/export/peri-peri-masala.webp",
+      "/Image/product/buy/tangy-tomato.webp",
       // "/Image/product/buy/tangy-tomato-2.webp",
       // "/Image/product/buy/tangy-tomato-3.webp",
       // "/Image/product/buy/seasoning-product.webp",
@@ -374,7 +374,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/pure-bean-fit-tofu.webp",
+      "/Image/product/buy/pudina-burst.webp",
       // "/Image/product/buy/pudina-burst-2.webp",
       // "/Image/product/buy/pudina-burst-3.webp",
       // "/Image/product/buy/seasoning-product.webp",
@@ -424,7 +424,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/shahi-biryani-masala.webp",
+      "/Image/product/buy/pizza-pasta.webp",
       // "/Image/product/buy/pizza-pasta-2.webp",
       // "/Image/product/buy/pizza-pasta-3.webp",
       // "/Image/product/buy/seasoning-product.webp",
@@ -474,7 +474,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/red-spice-blend.webp",
+      "/Image/product/buy/jain-peri-peri.webp",
       // "/Image/product/buy/jain-peri-peri-2.webp",
       // "/Image/product/buy/jain-peri-peri-3.webp",
       // "/Image/product/buy/seasoning-product.webp",
@@ -528,7 +528,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/peri-peri-masala.webp",
+      "/Image/product/buy/peri-peri.webp",
       // "/Image/product/buy/peri-peri-2.webp",
       // "/Image/product/buy/peri-peri-3.webp",
       // "/Image/product/buy/seasoning-product.webp",
@@ -577,7 +577,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/dry-chilli.webp",
+      "/Image/product/buy/garlic-bread.webp",
       // "/Image/product/buy/garlic-bread-2.webp",
       // "/Image/product/buy/garlic-bread-3.webp",
       // "/Image/product/buy/seasoning-product.webp",
@@ -628,7 +628,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/peri-peri-masala.webp",
+      "/Image/product/buy/tomato-cheese.webp",
       // "/Image/product/buy/tomato-cheese-2.webp",
       // "/Image/product/buy/tomato-cheese-3.webp",
       // "/Image/product/buy/seasoning-product.webp",

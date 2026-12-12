@@ -8,7 +8,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/lemon-taste.webp",
+    img: "/Image/product/buy/lemon-taste.webp",
   },
   {
     id: 6,
@@ -19,7 +19,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/cheddar-cheese.webp",
+    img: "/Image/product/buy/cheddar-cheese.webp",
   },
   {
     id: 7,
@@ -30,7 +30,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/peri-peri-masala.webp",
+    img: "/Image/product/buy/tangy-tomato.webp",
   },
   {
     id: 8,
@@ -41,7 +41,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/pure-bean-fit-tofu.webp",
+    img: "/Image/product/buy/pudina-burst.webp",
   },
   {
     id: 9,
@@ -52,7 +52,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/shahi-biryani-masala.webp",
+    img: "/Image/product/buy/pizza-pasta.webp",
   },
   {
     id: 10,
@@ -63,7 +63,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/red-spice-blend.webp",
+    img: "/Image/product/buy/jain-peri-peri.webp",
   },
   {
     id: 11,
@@ -74,7 +74,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/peri-peri-masala.webp",
+    img: "/Image/product/buy/peri-peri.webp",
   },
   {
     id: 12,
@@ -85,7 +85,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/dry-chilli.webp",
+    img: "/Image/product/buy/garlic-bread.webp",
   },
   {
     id: 13,
@@ -96,7 +96,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/peri-peri-masala.webp",
+    img: "/Image/product/buy/tomato-cheese.webp",
   },
   {
     id: 14,
