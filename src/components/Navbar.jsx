@@ -13,7 +13,6 @@ import SearchBar from "./SearchBar";
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const productCloseTimer = useRef(null);
 
   const pathname = usePathname();
@@ -52,21 +51,6 @@ export default function Navbar() {
     clearProductCloseTimer();
     if (event.pointerType !== "touch") setProductOpen(true);
   };
-
-  // Scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -107,17 +91,11 @@ export default function Navbar() {
         onPointerLeave={(event) => {
           if (event.pointerType !== "touch") scheduleProductClose();
         }}
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-white/50 backdrop-blur-xl shadow-lg shadow-black/5"
-            : "py-4"
-        }`}
+        className="fixed top-0 left-0 w-full z-50 bg-white/50 backdrop-blur-xl shadow-lg shadow-black/5 transition-all duration-500"
       >
       <div className="page-container">
       <div
-        className={`flex items-center justify-between gap-3 xl:gap-5 transition-all duration-500 ${
-          scrolled ? "py-2" : "bg-white rounded-full px-4 sm:px-6 lg:px-5 xl:px-6 py-2"
-        }`}
+        className="flex items-center justify-between gap-3 xl:gap-5 py-2 transition-all duration-500"
       >
         {/* LOGO */}
         <Link
@@ -172,9 +150,7 @@ export default function Navbar() {
               {/* Export Products Dropdown */}
               <div
                 onPointerEnter={clearProductCloseTimer}
-                className={`fixed left-0 z-50 w-full pt-2 transition-all duration-300 ${
-                  scrolled ? "top-15 xl:top-16" : "top-20 xl:top-22"
-                } ${
+                className={`fixed left-0 top-15 xl:top-16 z-50 w-full pt-2 transition-all duration-300 ${
                   productOpen
                     ? "visible opacity-100 translate-y-0 pointer-events-auto"
                     : "invisible opacity-0 translate-y-2 pointer-events-none"
@@ -220,9 +196,7 @@ export default function Navbar() {
               {/* E-Commerce Product Dropdown */}
               <div
                 onPointerEnter={clearProductCloseTimer}
-                className={`fixed left-0 z-50 w-full pt-2 transition-all duration-300 ${
-                  scrolled ? "top-15 xl:top-16" : "top-20 xl:top-22"
-                } ${
+                className={`fixed left-0 top-15 xl:top-16 z-50 w-full pt-2 transition-all duration-300 ${
                   productOpen
                     ? "visible opacity-100 translate-y-0 pointer-events-auto"
                     : "invisible opacity-0 translate-y-2 pointer-events-none"
@@ -298,9 +272,8 @@ export default function Navbar() {
       {/* MOBILE NAVIGATION */}
       <div
         className={`
-          lg:hidden fixed left-0 w-full
+          lg:hidden fixed left-0 top-16 w-full
           transition-all duration-300
-          ${scrolled ? "top-16" : "top-20"}
           ${
             menuOpen
               ? "opacity-100 visible translate-y-0"
@@ -483,7 +456,7 @@ export default function Navbar() {
       {isProductDetailPage && (
         <div
           aria-hidden="true"
-          className="h-24 xl:h-25 bg-[#F6F6F6]"
+          className="h-14 sm:h-15 lg:h-14 xl:h-16 2xl:h-17 bg-[#F6F6F6]"
         />
       )}
     </>

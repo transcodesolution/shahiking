@@ -9,7 +9,7 @@ import RecipeOverviewSec from "../components/RecipeOverviewSec";
 import Preparations from "../components/Preparations";
 
 import Testimonials from "@/components/common/Testimonials";
-import Recipes from "@/app/(home)/components/Recipes";
+import PromotionalContent from "@/app/(home)/components/PromotionalContent";
 import RelatedProducts from "@/components/product/RelatedProducts";
 import GetInTouch from "@/components/common/GetInTouch";
 
@@ -147,7 +147,7 @@ export default async function Page({ params }) {
       </section>
 
       <Testimonials bg="bg-white" />
-      <Recipes />
+      <PromotionalContent />
       <RelatedProducts />
       <GetInTouch />
     </>

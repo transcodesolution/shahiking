@@ -99,10 +99,6 @@ export default async function Page({ params, searchParams }) {
       (Array.isArray(value) ? value : [value]).filter(Boolean).map((entry) => [key, entry]),
     ),
   ).toString();
-  const sellerOnlyMakhana = productsDetail.some(
-    (item) => item.slug === id && /makhana|foxnuts/i.test(item.name),
-  );
-  if (sellerOnlyMakhana) redirect("/export/products");
 
   // All products
   const allProducts = Object.values(productsData).flat();

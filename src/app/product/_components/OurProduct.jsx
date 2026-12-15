@@ -11,10 +11,10 @@ import GetInTouch from "@/components/common/GetInTouch";
 import { matchesProductCategory } from "@/data/ui/productCategories";
 
 export default function OurProduct() {
-  const [search, setSearch] = useState("");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [search, setSearch] = useState(() => searchParams.get("search") || "");
   const listingQuery = searchParams.toString();
   const requestedPage = Number(searchParams.get("page")) || 1;
   const [wishlist, setWishlist] = useState([]);
@@ -51,7 +51,8 @@ export default function OurProduct() {
     setActivePage(1);
   };
   const clearFilters = () => {
-    setSearch(""); setIsChecked([]); setIsStock(null); setSelectedQuantity(""); setMinVal(0); setMaxVal(900); setActivePage(1);
+    setSearch(""); setIsChecked([]); setIsStock(null); setSelectedQuantity(""); setMinVal(0); setMaxVal(900);
+    router.replace(pathname, { scroll: false });
   };
 
   return (

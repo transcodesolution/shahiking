@@ -4,10 +4,11 @@ export { productCategories };
 
   export const quantity = [
     { id: 1, name: "40g" },
-    { id: 2, name: "100g" },
-    { id: 3, name: "200g" },
-    { id: 4, name: "250g" },
-    { id: 5, name: "300g" },
+    { id: 2, name: "55g" },
+    { id: 3, name: "100g" },
+    { id: 4, name: "200g" },
+    { id: 5, name: "250g" },
+    { id: 6, name: "300g" },
   ];
 
   export const availability = [

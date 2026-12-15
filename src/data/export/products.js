@@ -141,7 +141,7 @@ export const exportCatalogProducts = [
     ],
     "price": 300,
     "rating": 5,
-    "img": "/Image/product/export/chaat-masala.webp"
+    "img": "/Image/product/export/chhas-masala.webp"
   },
   {
     "id": 16,

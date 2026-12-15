@@ -934,11 +934,17 @@ export const VERIFIED_SLUG_TO_ROW = {
   "himalayan-salted": "Himalayan Salted",
   "himalayan-salt-makhana": "Himalayan Salted",
   "chat-masala": "Chat Masala",
+  "chaat-masala-makhana": "Chat Masala",
   "cheesy-masala": "Cheesy Masala",
+  "cheesy-masala-makhana": "Cheesy Masala",
   "cream-and-onion": "Cream & Onion",
+  "cream-and-onion-makhana": "Cream & Onion",
   "mint-pudina": "Mint Pudina",
+  "mint-pudina-makhana": "Mint Pudina",
   "pepper-punch": "Pepper Punch",
+  "pepper-punch-makhana": "Pepper Punch",
   "raw-makhana": "Himalayan Fox Nuts (Makhana)",
+  "premium-raw-makhana": "Himalayan Fox Nuts (Makhana)",
   "peri-peri-makhana": "Peri Peri"
 };
 export function getProductSpecification(product) {

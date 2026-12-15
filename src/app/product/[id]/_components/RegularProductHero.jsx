@@ -112,8 +112,8 @@ export default function RegularProductHero({
       : product.quantity) || "-";
 
   const infoCards = [
-    { label: "Product Name", value: displaySpecValue(spec.name) },
-    { label: "Product Category", value: displaySpecValue(spec.category) },
+    { label: "Product Name", value: displaySpecValue(spec.name || product.name) },
+    { label: "Product Category", value: displaySpecValue(spec.category || product.category) },
     { label: "HSN Code", value: displaySpecValue(spec.hsnCode) },
     { label: "Shelf Life", value: displaySpecValue(spec.shelfLife) },
     { label: "Quality Grade", value: displaySpecValue(spec.qualityGrade) },
@@ -137,9 +137,23 @@ export default function RegularProductHero({
           .join(" • ")
       : null;
 
-  const formattedBenefits = displaySpecValue(spec.healthBenefits);
+  const formattedBenefits =
+    spec.healthBenefits ||
+    (Array.isArray(product.benefit) && product.benefit.length > 0
+      ? product.benefit
+          .map((b) => (typeof b === "object" ? b.detail : b))
+          .filter(Boolean)
+          .join(" • ")
+      : null);
 
-  const formattedStorage = displaySpecValue(spec.storageTips);
+  const formattedStorage =
+    spec.storageTips ||
+    (Array.isArray(product.storage) && product.storage.length > 0
+      ? product.storage
+          .map((s) => (typeof s === "object" ? s.detail : s))
+          .filter(Boolean)
+          .join(" • ")
+      : null);
 
   const formattedUsage =
     Array.isArray(product.usage) && product.usage.length > 0
@@ -153,7 +167,7 @@ export default function RegularProductHero({
     {
       key: "description",
       title: "Description",
-      content: displaySpecValue(spec.description),
+      content: spec.description || product.details || product.description || null,
     },
     {
       key: "container-capacity",

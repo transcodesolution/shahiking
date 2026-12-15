@@ -1,10 +1,10 @@
 import React from "react";
 import FAQ from "./components/FAQ";
 import Hero from "./components/Hero";
-import Recipes from "./components/Recipes";
-import ShopByCategory from "./components/ShopByCategory";
-import WhatIsShahiking from "./components/WhatIsShahiking";
-import WhyChooseUs from "./components/WhyChooseUs";
+import PromotionalContent from "./components/PromotionalContent";
+import TopSellingProducts from "./components/TopSellingProducts";
+import BrandStory from "./components/BrandStory";
+import GlobalExports from "./components/GlobalExports";
 import Testimonials from "@/components/common/Testimonials";
 import GetInTouch from "@/components/common/GetInTouch";
 
@@ -231,13 +231,13 @@ export default function Home() {
         }}
       />
       <Hero />
-      <WhatIsShahiking />
-      <ShopByCategory />
-      <WhyChooseUs />
-      <Recipes />
+      <BrandStory />
+      <TopSellingProducts />
+      <GlobalExports />
+      <PromotionalContent />
       <FAQ />
       <Testimonials />
-      <GetInTouch />
+      {/* <GetInTouch /> */}
     </React.Fragment>
   );
 }

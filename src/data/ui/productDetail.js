@@ -11,8 +11,8 @@ export const productsDetail = [
     contact_detail:
       "For wholesale & bulk packaging inquiries, please contact our distribution team.",
     image: [
-      "/Image/product/buy/product-gallery-1.webp",
-      "/Image/product/buy/raw-makhana-img4.webp",
+      "/Image/product/buy/row-makhana.webp",
+      "/Image/product/buy/row-makhana-back.webp",
       "/Image/product/buy/raw-makhana-img1.webp",
       "/Image/product/buy/raw-makhana-img2.webp",
     ],
@@ -60,10 +60,8 @@ export const productsDetail = [
     contact_detail:
       "For wholesale & bulk packaging inquiries, please contact our distribution team.",
     image: [
-      "/Image/product/buy/product-gallery-3.webp",
-      "/Image/product/buy/peri-peri-makhana-img1.webp",
-      "/Image/product/buy/peri-peri-makhana-img2.webp",
-      "/Image/product/buy/peri-peri-makhana3.webp",
+      "/Image/product/buy/peri-peri-makhana-pack.webp",
+      "/Image/product/buy/peri-peri-makhna back.webp",
     ],
     nutrition: [
       { name: "Energy", value: "360 kcal" },
@@ -110,10 +108,8 @@ export const productsDetail = [
     contact_detail:
       "For wholesale & bulk packaging inquiries, please contact our distribution team.",
     image: [
-      "/Image/product/buy/himalayan-salt-4.webp",
-      "/Image/product/buy/himalayan-salt-2.webp",
-      "/Image/product/buy/himalayan-salt-3.webp",
-      "/Image/product/buy/himalayan-salt-5.webp",
+      "/Image/product/buy/himalayan-salted-makhana.webp",
+      "/Image/product/buy/himalayan-salted-makhana-back.webp",
     ],
     nutrition: [
       { name: "Energy", value: "340 kcal" },
@@ -144,6 +140,213 @@ export const productsDetail = [
       { detail: "Keep away from direct sunlight" },
       { detail: "Once opened, store in an airtight container" },
       { detail: "Consume within recommended period for best freshness" },
+    ],
+    usage: [],
+  },
+  {
+    id: 48,
+    name: "Chaat Masala Makhana (Foxnuts)",
+    slug: "chaat-masala-makhana",
+    price: 300,
+    weight: "55 g",
+    description:
+      "High-Protein Roasted Fox Nuts | Tangy & Savoury Chaat Masala Snack",
+    details:
+      "Enjoy a classic Indian street-style twist with Chaat Masala Makhana—light, crunchy fox nuts roasted in olive oil and seasoned with tangy chaat spices for guilt-free everyday snacking.",
+    contact_detail:
+      "For wholesale & bulk packaging inquiries, please contact our distribution team.",
+    image: [
+      "/Image/product/buy/chat-masala-makhana.webp",
+      "/Image/product/buy/chat-masala-makhana-back.webp",
+    ],
+    nutrition: [
+      { name: "Calories", value: "260 kcal" },
+      { name: "Trans Fat", value: "0 g" },
+      { name: "Cholesterol", value: "0 g" },
+      { name: "Iron", value: "1.7 mg" },
+    ],
+    ingredient: [
+      {
+        detail:
+          "Premium Grade Raw Makhana (Foxnuts) | Chaat Masala Seasoning | Olive Oil | Natural Spices | Gluten-Free | Non-GMO | Plant-Based | Calcium Rich",
+      },
+    ],
+    benefit: [
+      { detail: "Roasted in olive oil, never fried" },
+      { detail: "Naturally gluten-free with 0g trans fat & 0g cholesterol" },
+      { detail: "Plant-based protein and calcium-rich everyday snack" },
+      { detail: "Light, crunchy texture ideal for office, travel, and evening snacking" },
+    ],
+    storage: [
+      { detail: "Store in a cool, dry place" },
+      { detail: "Keep away from direct sunlight" },
+      { detail: "Reseal tightly after opening to retain crunch" },
+    ],
+    usage: [],
+  },
+  {
+    id: 49,
+    name: "Cheesy Masala Makhana (Foxnuts)",
+    slug: "cheesy-masala-makhana",
+    price: 300,
+    weight: "55 g",
+    description:
+      "High-Protein Roasted Fox Nuts | Rich & Flavourful Cheesy Masala Snack",
+    details:
+      "Cheesy Masala Makhana blends crunchy olive-oil roasted fox nuts with rich cheesy masala seasoning—delivering bold, creamy-spiced flavour without heavy frying.",
+    contact_detail:
+      "For wholesale & bulk packaging inquiries, please contact our distribution team.",
+    image: [
+      "/Image/product/buy/cheesy-masala-makhana.webp",
+      "/Image/product/buy/cheesy-masala-makhana-back.webp",
+    ],
+    nutrition: [
+      { name: "Calories", value: "272 kcal" },
+      { name: "Trans Fat", value: "0 g" },
+      { name: "Cholesterol", value: "0 g" },
+      { name: "Iron", value: "1.6 mg" },
+    ],
+    ingredient: [
+      {
+        detail:
+          "Premium Grade Raw Makhana (Foxnuts) | Cheesy Masala Seasoning | Olive Oil | Natural Spices | Gluten-Free | Non-GMO | Plant-Based | Calcium Rich",
+      },
+    ],
+    benefit: [
+      { detail: "Roasted in olive oil for a light, crisp bite" },
+      { detail: "0g trans fat and 0g cholesterol" },
+      { detail: "Gluten-free, non-GMO, and rich in iron and calcium" },
+      { detail: "Satisfies savoury cheese cravings in a wholesome format" },
+    ],
+    storage: [
+      { detail: "Store in a cool, dry place" },
+      { detail: "Keep away from direct sunlight" },
+      { detail: "Reseal tightly after opening to retain crunch" },
+    ],
+    usage: [],
+  },
+  {
+    id: 50,
+    name: "Cream & Onion Makhana (Foxnuts)",
+    slug: "cream-and-onion-makhana",
+    price: 300,
+    weight: "55 g",
+    description:
+      "High-Protein Roasted Fox Nuts | Smooth & Savoury Cream & Onion Crunch",
+    details:
+      "Cream & Onion Makhana pairs crisp roasted fox nuts with a smooth, herbaceous cream and onion seasoning—crafted in olive oil for balanced, anytime snacking.",
+    contact_detail:
+      "For wholesale & bulk packaging inquiries, please contact our distribution team.",
+    image: [
+      "/Image/product/buy/cream-onion-makhana-pack.webp",
+      "/Image/product/buy/cream-onion-makhana-back.webp",
+    ],
+    nutrition: [
+      { name: "Calories", value: "256 kcal" },
+      { name: "Trans Fat", value: "0 g" },
+      { name: "Cholesterol", value: "0 g" },
+      { name: "Iron", value: "1.6 mg" },
+    ],
+    ingredient: [
+      {
+        detail:
+          "Premium Grade Raw Makhana (Foxnuts) | Cream & Onion Seasoning | Olive Oil | Herbs & Spices | Gluten-Free | Non-GMO | Plant-Based | Calcium Rich",
+      },
+    ],
+    benefit: [
+      { detail: "Smooth, savoury seasoning with zero trans fat" },
+      { detail: "Roasted in olive oil for guilt-free crunch" },
+      { detail: "Gluten-free and cholesterol-free snack choice" },
+      { detail: "Great for kids, family movie nights, and work breaks" },
+    ],
+    storage: [
+      { detail: "Store in a cool, dry place" },
+      { detail: "Keep away from direct sunlight" },
+      { detail: "Reseal tightly after opening to retain crunch" },
+    ],
+    usage: [],
+  },
+  {
+    id: 51,
+    name: "Mint Pudina Makhana (Foxnuts)",
+    slug: "mint-pudina-makhana",
+    price: 300,
+    weight: "55 g",
+    description:
+      "High-Protein Roasted Fox Nuts | Refreshing & Crisp Mint Pudina Crunch",
+    details:
+      "Mint Pudina Makhana delivers refreshing garden mint and gentle spices over light, olive-oil roasted fox nuts—a cool, crisp snack for any hour of the day.",
+    contact_detail:
+      "For wholesale & bulk packaging inquiries, please contact our distribution team.",
+    image: [
+      "/Image/product/buy/mint-pudina-makhana-pack.webp",
+      "/Image/product/buy/mint-pudina-makhana-back.webp",
+      "/Image/product/buy/mint-pudina-makhana.webp",
+    ],
+    nutrition: [
+      { name: "Calories", value: "258 kcal" },
+      { name: "Trans Fat", value: "0 g" },
+      { name: "Cholesterol", value: "0 g" },
+      { name: "Iron", value: "1.7 mg" },
+    ],
+    ingredient: [
+      {
+        detail:
+          "Premium Grade Raw Makhana (Foxnuts) | Mint Pudina Seasoning | Olive Oil | Natural Herbs & Spices | Gluten-Free | Non-GMO | Plant-Based | Calcium Rich",
+      },
+    ],
+    benefit: [
+      { detail: "Refreshing mint flavour with crisp roasted fox nuts" },
+      { detail: "0g trans fat, 0g cholesterol, and gluten-free" },
+      { detail: "Source of plant-based protein and 1.7 mg iron per serve" },
+      { detail: "Light, non-greasy alternative to fried chips" },
+    ],
+    storage: [
+      { detail: "Store in a cool, dry place" },
+      { detail: "Keep away from direct sunlight" },
+      { detail: "Reseal tightly after opening to retain crunch" },
+    ],
+    usage: [],
+  },
+  {
+    id: 52,
+    name: "Pepper Punch Makhana (Foxnuts)",
+    slug: "pepper-punch-makhana",
+    price: 300,
+    weight: "55 g",
+    description:
+      "High-Protein Roasted Fox Nuts | Bold & Cracked Black Pepper Crunch",
+    details:
+      "Pepper Punch Makhana features aromatic cracked black pepper over olive-oil roasted fox nuts, offering a clean, zesty warmth and satisfying crunch in every handful.",
+    contact_detail:
+      "For wholesale & bulk packaging inquiries, please contact our distribution team.",
+    image: [
+      "/Image/product/buy/pepper-punch-makhana-pack.webp",
+      "/Image/product/buy/pepper-punch-makhana-back.webp",
+      "/Image/product/buy/pepper-punch-makhana.webp",
+    ],
+    nutrition: [
+      { name: "Calories", value: "257 kcal" },
+      { name: "Trans Fat", value: "0 g" },
+      { name: "Cholesterol", value: "0 g" },
+      { name: "Iron", value: "1.7 mg" },
+    ],
+    ingredient: [
+      {
+        detail:
+          "Premium Grade Raw Makhana (Foxnuts) | Cracked Black Pepper Seasoning | Olive Oil | Natural Spices | Gluten-Free | Non-GMO | Plant-Based | Calcium Rich",
+      },
+    ],
+    benefit: [
+      { detail: "Bold black pepper kick with clean roasted fox nuts" },
+      { detail: "Zero trans fat, zero cholesterol, and gluten-free" },
+      { detail: "Plant-based protein snack with calcium and iron" },
+      { detail: "Perfect companion for tea-time, travel, and fitness routines" },
+    ],
+    storage: [
+      { detail: "Store in a cool, dry place" },
+      { detail: "Keep away from direct sunlight" },
+      { detail: "Reseal tightly after opening to retain crunch" },
     ],
     usage: [],
   },
@@ -730,7 +933,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/chaat-masala.webp",
+      "/Image/product/export/chhas-masala.webp",
       // "/Image/product/buy/chhas-masala-2.webp",
       // "/Image/product/buy/chhas-masala-3.webp",
       // "/Image/product/buy/blended-spices.webp",
@@ -2104,7 +2307,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/golden-spice-powder.webp",
+      "/Image/product/export/coriander-cumin.webp",
       // "/Image/product/buy/coriander-cumin-powder1.webp",
       // "/Image/product/buy/coriander-cumin-powder2.webp",
       // "/Image/product/buy/premium-masala.webp",

@@ -1,4 +1,5 @@
 export const buyProductCategories = [
+  { id: "fox-nuts-makhana", name: "Fox Nuts (Makhana)" },
   { id: "seasoning", name: "Seasoning" },
   { id: "blended-spices", name: "Blended Spices" },
   { id: "whole-spices", name: "Whole Spices" },
