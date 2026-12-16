@@ -61,7 +61,7 @@ export const productsDetail = [
       "For wholesale & bulk packaging inquiries, please contact our distribution team.",
     image: [
       "/Image/product/buy/peri-peri-makhana-pack.webp",
-      "/Image/product/buy/peri-peri-makhna back.webp",
+      "/Image/product/buy/peri-peri-makhana-back.webp",
     ],
     nutrition: [
       { name: "Energy", value: "360 kcal" },
