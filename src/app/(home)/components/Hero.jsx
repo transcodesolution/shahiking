@@ -11,18 +11,30 @@ import "swiper/css/effect-fade";
 const bannerSlides = [
   {
     id: 1,
-    image: "/Image/homepage/home-hero.webp",
+    image: "/Image/homepage/home-hero-banner.webp",
     alt: "Tasty Foxnuts snacks reimagined - Shahiking Chaat Masala Makhana",
+    titlePrefix: "Tasty",
+    titleHighlight: "Foxnuts",
+    titleLines: ["snacks", "reimagined"],
+    description: "Light, crunchy and flavorful snacking for every moment.",
   },
   {
     id: 2,
-    image: "/Image/homepage/home-hero.webp",
+    image: "/Image/homepage/home-hero-banner.webp",
     alt: "Light, crunchy and flavorful snacking for every moment - Shahiking Makhana",
+    titlePrefix: "Tasty",
+    titleHighlight: "Foxnuts",
+    titleLines: ["snacks", "reimagined"],
+    description: "Light, crunchy and flavorful snacking for every moment.",
   },
   {
     id: 3,
-    image: "/Image/homepage/home-hero.webp",
+    image: "/Image/homepage/home-hero-banner.webp",
     alt: "Shahiking roasted in olive oil Makhana snack pack",
+    titlePrefix: "Tasty",
+    titleHighlight: "Foxnuts",
+    titleLines: ["snacks", "reimagined"],
+    description: "Light, crunchy and flavorful snacking for every moment.",
   },
 ];
 
@@ -51,13 +63,14 @@ export default function Hero() {
           <SwiperSlide key={slide.id} className="w-full">
             {/* Mobile Hero Layout (taller & readable on small screens) */}
             <div className="bg-linear-to-b from-[#FDF4EB] via-[#F9EBDC] to-[#F5E2CF] sm:hidden">
-              <div className="px-5 pt-6 pb-2">
-                <p className="text-[28px] font-bold leading-[1.08] tracking-tight text-[#2B2622]">
-                  Tasty <span className="text-primary">Foxnuts</span>{" "}
-                  <span className="block">snacks reimagined</span>
+              <div className="px-5 pt-5 pb-2">
+                <p className="text-[clamp(24px,7.5vw,32px)] font-extrabold leading-[1.08] tracking-tight text-[#2B2622]">
+                  {slide.titlePrefix}{" "}
+                  <span className="text-primary">{slide.titleHighlight}</span>{" "}
+                  <span className="block">{slide.titleLines.join(" ")}</span>
                 </p>
-                <p className="mt-2 max-w-67.5 text-[13px] leading-relaxed text-[#4F4539]">
-                  Light, crunchy and flavorful snacking for every moment.
+                <p className="mt-2 max-w-[19.5em] text-[13px] leading-relaxed text-[#4F4539]">
+                  {slide.description}
                 </p>
               </div>
 
@@ -78,15 +91,34 @@ export default function Hero() {
             </div>
 
             {/* Tablet & Desktop Hero Banner */}
-            <div className="relative hidden aspect-16/7 w-full overflow-hidden sm:block md:aspect-16/6">
+            <div className="relative hidden aspect-16/7.5 w-full overflow-hidden sm:block md:aspect-16/7 lg:max-h-200">
               <Image
                 src={slide.image}
                 alt={slide.alt}
                 fill
                 priority={index === 0}
                 sizes="100vw"
-                className="object-cover object-center"
+                className="object-cover object-[center_48%]"
               />
+
+              <div className="page-container pointer-events-none absolute inset-x-0 top-[20%] z-10">
+                <div className="max-w-[42%]">
+                  <p className="text-[clamp(22px,3.6vw,66px)] font-extrabold leading-[1.06] tracking-tight text-[#2B2622]">
+                    <span className="whitespace-nowrap">
+                      {slide.titlePrefix}{" "}
+                      <span className="text-primary">{slide.titleHighlight}</span>
+                    </span>
+                    {slide.titleLines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
+                  <p className="mt-[clamp(6px,1.2vw,22px)] max-w-[19em] text-[clamp(11px,1.3vw,23px)] leading-[1.38] text-[#4F4539]">
+                    {slide.description}
+                  </p>
+                </div>
+              </div>
             </div>
           </SwiperSlide>
         ))}
