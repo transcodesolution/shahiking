@@ -59,7 +59,7 @@ export const exportMakhanaProducts = [
     slug: "cheesy-masala",
     category: "Fox Nuts (Makhana)",
     description: "Light & crunchy healthy snack, perfect for roasting and daily nutrition.",
-    img: "/Image/product/export/raw-makhana.webp",
+    img: "/Image/product/export/cheesy-masala.webp",
   },
   {
     name: "Cream & Onion Makhana",
@@ -89,7 +89,7 @@ export const productsData = {
     {
       name: "Peri Peri",
       description: "Peri Peri Fox Nuts with a Bold & Spicy Crunch.",
-      image: "/Image/product/export/savory-makhana-export.webp",
+      image: "/Image/product/export/peri-peri-makhana.webp",
       slug: "peri-peri-makhana",
     },
     {
@@ -107,7 +107,7 @@ export const productsData = {
     {
       name: "Mint Pudina",
       description: "Refreshing Mint Fox Nuts with a Crisp & Savoury Crunch.",
-      image: "/Image/product/export/jain-peri-peri-masala.webp",
+      image: "/Image/product/export/mint-phudina.webp",
       slug: "mint-pudina-makhana",
     },
   ],

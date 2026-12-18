@@ -1133,7 +1133,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/peri-peri-makhana.webp",
+      "/Image/product/export/pani-puri-masala.webp",
       // "/Image/product/buy/panipuri-masala-2.webp",
       // "/Image/product/buy/panipuri-masala-3.webp",
       // "/Image/product/buy/blended-spices.webp",
@@ -1913,7 +1913,7 @@ export const productsDetail = [
     contact_detail:
       "For wholesale supply, bulk orders, or distributor partnership, please contact our sales team.",
     image: [
-      "/Image/product/export/coriander-seeds.webp",
+      "/Image/product/export/nutmeg-spice.webp",
       // "/Image/product/buy/nutmeg-pack1.webp",
       // "/Image/product/buy/nutmeg-pack2.webp",
       // "/Image/product/buy/premium-masala.webp"

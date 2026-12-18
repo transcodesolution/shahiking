@@ -50,7 +50,7 @@ export const exportCatalogProducts = [
     ],
     "price": 300,
     "rating": 5,
-    "img": "/Image/product/export/pure-bean-fit-tofu.webp"
+    "img": "/Image/product/export/pudina-burst.webp"
   },
   {
     "id": 9,
@@ -102,7 +102,7 @@ export const exportCatalogProducts = [
     ],
     "price": 300,
     "rating": 5,
-    "img": "/Image/product/export/dry-chilli.webp"
+    "img": "/Image/product/export/garlic-bread.webp"
   },
   {
     "id": 13,
@@ -193,7 +193,7 @@ export const exportCatalogProducts = [
     ],
     "price": 300,
     "rating": 5,
-    "img": "/Image/product/export/peri-peri-makhana.webp"
+    "img": "/Image/product/export/pani-puri-masala.webp"
   },
   {
     "id": 20,
@@ -440,7 +440,7 @@ export const exportCatalogProducts = [
     ],
     "price": 300,
     "rating": 5,
-    "img": "/Image/product/export/coriander-seeds.webp"
+    "img": "/Image/product/export/nutmeg-spice.webp"
   },
   {
     "id": 36,
@@ -582,7 +582,7 @@ export const exportCatalogProducts = [
     "slug": "chat-masala",
     "category": "Fox Nuts (Makhana)",
     "description": "Chat Masala Fox Nuts with a Tangy & Savoury Twist.",
-    "img": "/Image/product/export/dry-ginger.webp"
+    "img": "/Image/product/export/chaat-masala-makhana.webp"
   },
   {
     "id": 48,
@@ -590,7 +590,7 @@ export const exportCatalogProducts = [
     "slug": "cheesy-masala",
     "category": "Fox Nuts (Makhana)",
     "description": "Light & crunchy healthy snack, perfect for roasting and daily nutrition.",
-    "img": "/Image/product/export/dry-ginger.webp"
+    "img": "/Image/product/export/cheesy-masala.webp"
   },
   {
     "id": 49,
@@ -598,7 +598,7 @@ export const exportCatalogProducts = [
     "slug": "cream-and-onion",
     "category": "Fox Nuts (Makhana)",
     "description": "Cream & Onion Fox Nuts with a Smooth & Savoury Crunch.",
-    "img": "/Image/product/export/himalayan-salt-makhana.webp"
+    "img": "/Image/product/export/cream-onion-makhana.webp"
   },
   {
     "id": 50,
@@ -606,7 +606,7 @@ export const exportCatalogProducts = [
     "slug": "mint-pudina",
     "category": "Fox Nuts (Makhana)",
     "description": "Refreshing Mint Fox Nuts with a Crisp & Savoury Crunch.",
-    "img": "/Image/product/export/jain-peri-peri-masala.webp"
+    "img": "/Image/product/export/mint-phudina.webp"
   },
   {
     "id": 51,

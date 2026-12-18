@@ -250,7 +250,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/peri-peri-makhana.webp",
+    img: "/Image/product/export/pani-puri-masala.webp",
   },
   {
     id: 20,
@@ -426,7 +426,7 @@ export const products = [
     quantity: ["100g"], 
     price: 300,
     rating: 5.0,
-    img: "/Image/product/export/coriander-seeds.webp",
+    img: "/Image/product/export/nutmeg-spice.webp",
   },
   {
     id: 36,

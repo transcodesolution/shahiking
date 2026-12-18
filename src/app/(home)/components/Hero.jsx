@@ -103,7 +103,7 @@ export default function Hero() {
 
               <div className="page-container pointer-events-none absolute inset-x-0 top-[20%] z-10">
                 <div className="max-w-[42%]">
-                  <p className="text-[clamp(22px,3.6vw,66px)] font-extrabold leading-[1.06] tracking-tight text-[#2B2622]">
+                  <p className="text-[clamp(22px,3.6vw,66px)] font-extrabold leading-[1.06] tracking-tight text-[#0E0E0E]">
                     <span className="whitespace-nowrap">
                       {slide.titlePrefix}{" "}
                       <span className="text-primary">{slide.titleHighlight}</span>
@@ -114,7 +114,7 @@ export default function Hero() {
                       </span>
                     ))}
                   </p>
-                  <p className="mt-[clamp(6px,1.2vw,22px)] max-w-[19em] text-[clamp(11px,1.3vw,23px)] leading-[1.38] text-[#4F4539]">
+                  <p className="mt-[clamp(6px,1.2vw,22px)] max-w-[19em] text-[clamp(11px,1.3vw,23px)] leading-[1.38] text-[#4A4845]">
                     {slide.description}
                   </p>
                 </div>
@@ -136,7 +136,7 @@ export default function Hero() {
             className={`h-2 cursor-pointer rounded-full transition-all duration-500 sm:h-2.5 ${
               activeIndex === index
                 ? "w-6 bg-primary sm:w-8"
-                : "w-2 bg-[#D9D9D9] hover:bg-primary/60 sm:w-2.5"
+                : "w-2 bg-stroke hover:bg-primary/60 sm:w-2.5"
             }`}
           />
         ))}
